@@ -88,3 +88,30 @@ class TestWindowSplitter:
         splitter = WindowSplitter(config)
         with pytest.raises(ValueError, match="Invalid window_size setting"):
             splitter.split(df)
+
+    def test_generated_stream_windowing(self):
+        from scripts.random_streams_v2 import generate_random_drift_stream_v2
+
+        df, cps = generate_random_drift_stream_v2(seed=4000, n_windows=24, n=1500)
+        config = {
+            "timestamp_col": "TransactionDT",
+            "target_col": "isFraud",
+            "window_size": 24,
+            "min_window_samples": 1000,
+        }
+        splitter = WindowSplitter(config)
+        windows = splitter.split(df)
+
+        # Windows are disjoint and ordered
+        for i in range(len(windows) - 1):
+            assert windows[i].timestamp_end <= windows[i + 1].timestamp_start
+            assert windows[i].window_id < windows[i + 1].window_id
+
+        # Sum of window sizes equals total rows (no skipped windows)
+        total_samples = sum(w.n_samples for w in windows)
+        assert len(windows) == 24
+        assert total_samples == len(df)
+
+        # _verify_no_leakage passes
+        splitter._verify_no_leakage(windows)
+
