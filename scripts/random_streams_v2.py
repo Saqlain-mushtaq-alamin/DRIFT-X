@@ -135,3 +135,4 @@ if __name__ == "__main__":
     print(f"Generated v2 stream with {len(df_test)} rows across {df_test['true_cp'].sum()} change points at windows {cps_test}.")
     print(f"Fraud rate: {df_test['isFraud'].mean():.4f}")
     print(f"Bayes ceiling window 0: {df_test.attrs['bayes_acc_by_window'][0]:.4f}")
+

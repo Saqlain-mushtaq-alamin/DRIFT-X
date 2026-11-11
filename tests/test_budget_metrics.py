@@ -51,3 +51,4 @@ def test_cp_scores():
 
     assert np.isclose(recall, 1.0), f"Expected recall 1.0, got {recall}"
     assert np.isclose(precision, 2.0 / 3.0), f"Expected precision 2/3, got {precision}"
+

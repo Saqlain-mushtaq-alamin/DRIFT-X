@@ -65,3 +65,4 @@ def test_coupling_invariance_on_y_and_timestamps():
             coef_c = df_c.attrs["coef_by_window"]
             for w in coef_0:
                 np.testing.assert_allclose(coef_0[w], coef_c[w])
+

@@ -31,3 +31,4 @@ def test_ks_calibration():
 
     avg_d_ratio = float(np.mean(d_ratios))
     assert 0.60 <= avg_d_ratio <= 0.68, f"Mean d_ratio {avg_d_ratio} outside [0.60, 0.68]"
+
