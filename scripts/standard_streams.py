@@ -160,3 +160,4 @@ if __name__ == "__main__":
     for g in ["sea", "agrawal", "hyperplane", "rbf"]:
         df_demo, cps_demo, info_demo = generate_standard_stream(g, seed=1000)
         print(f"Generator {g}: {len(df_demo)} rows, {len(cps_demo)} CPs at {cps_demo}, features: {len([c for c in df_demo.columns if c.startswith('feature_')])}")
+
