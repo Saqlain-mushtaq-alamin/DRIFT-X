@@ -233,16 +233,19 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
     logger.info(f"Saved metrics: {metrics_path}")
 
     # Tests handling per Amendment A1
+    test_cols = ["family", "metric", "ref", "vs", "n", "diff_mean", "ci_95_lo", "ci_95_hi", "stat", "p_val", "p_holm", "wins", "losses", "ties"]
     if gen in ("sea", "agrawal", "hyperplane"):
         # Pure-concept regime: label-free matched-budget tests cannot be run (coverage not met).
         # Supervised/no-signal references reported descriptively.
-        df_tests = pd.DataFrame()
+        df_tests = pd.DataFrame(columns=test_cols)
         dropped = [{
             "family": "primary",
-            "generator": gen,
+            "metric": "all",
+            "ref": "label_free",
+            "vs": "baselines",
             "reason": "Amendment A1: pure-concept drift regime (P(X) stationary); label-free policies retrain ~0 times; coverage cannot be met."
         }]
-        df_relaxed = pd.DataFrame()
+        df_relaxed = pd.DataFrame(columns=test_cols)
     else:
         # RBF (covariate-coupled regime): run full paired tests
         tests, dropped = [], []
@@ -251,7 +254,7 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
             if not t.empty:
                 tests.append(t)
             dropped += dr
-        df_tests = pd.concat(tests, ignore_index=True) if tests else pd.DataFrame()
+        df_tests = pd.concat(tests, ignore_index=True) if tests else pd.DataFrame(columns=test_cols)
 
         # Relaxed primary family tests (min_cov 0.5 auc / 0.6 acc@4)
         relaxed_tests, _ = [], []
@@ -259,7 +262,7 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
             t_rel, _ = run_family(m, metric, "primary_relaxed", V4_PRIMARY_TESTS, min_cov=mc)
             if not t_rel.empty:
                 relaxed_tests.append(t_rel)
-        df_relaxed = pd.concat(relaxed_tests, ignore_index=True) if relaxed_tests else pd.DataFrame()
+        df_relaxed = pd.concat(relaxed_tests, ignore_index=True) if relaxed_tests else pd.DataFrame(columns=test_cols)
 
     tests_path = PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_tests.csv"
     df_tests.to_csv(tests_path, index=False)
