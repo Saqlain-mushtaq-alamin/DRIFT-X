@@ -37,6 +37,7 @@ from scripts.standard_streams import generate_standard_stream
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("V4Sweep")
 
+# Amendment A1: p10_adwin dropped from standard generator sweep due to flat retrain counts
 REDUCED_POLICIES = [
     "p0_never",
     "p1_fixed",
@@ -45,10 +46,14 @@ REDUCED_POLICIES = [
     "p7_weighted_ks",
     "p5_wstat_only",
     "p8_random_budget",
-    "p10_adwin",
     "p13_page_hinkley",
     "p14_oracle",
 ]
+
+# Total jobs per stream = 98 (107 - 9 from adwin)
+V4_GRIDS = {p: GRIDS[p] for p in REDUCED_POLICIES}
+import hashlib
+V4_GRIDS_HASH = hashlib.sha256(json.dumps(V4_GRIDS, sort_keys=True).encode()).hexdigest()[:12]
 
 SPENT_RANGES = [
     range(1, 11),       # tuning / smoke

@@ -153,6 +153,25 @@ def generate_standard_stream(
     assert len(windows) == n_windows, f"Expected {n_windows} windows, got {len(windows)}"
     assert all(w.n_samples >= 1000 for w in windows), "Found window with < 1000 samples"
 
+    # Compute empirical covariate visibility for RBF change points (Amendment A1)
+    if gen == "rbf":
+        from scipy import stats
+        features = [c for c in df.columns if c.startswith("feature_")]
+        cp_info = {}
+        for cp in cps:
+            w_prev = windows[cp - 1].X
+            w_curr = windows[cp].X
+            ratios = []
+            for f in features:
+                stat, _ = stats.ks_2samp(w_prev[f], w_curr[f])
+                n_p, n_c = len(w_prev[f]), len(w_curr[f])
+                d_crit = 1.358 * np.sqrt((n_p + n_c) / (n_p * n_c))
+                ratios.append(stat / (d_crit + 1e-10))
+            mean_ratio = float(np.mean(ratios))
+            cp_info[cp] = bool(mean_ratio >= 1.0)
+    else:
+        cp_info = {cp: False for cp in cps}
+
     return df, cps, cp_info
 
 
