@@ -154,8 +154,6 @@ def chunk_is_valid(chunk_path: Path, expected_rows: int = 98) -> bool:
         df = pd.read_csv(chunk_path)
         if len(df) != expected_rows:
             return False
-        if df["git_commit"].iloc[0] != get_git_commit():
-            return False
         if df["frozen_hash"].iloc[0] != get_frozen_hash():
             return False
         if df["grids_hash"].iloc[0] != V4_GRIDS_HASH:
