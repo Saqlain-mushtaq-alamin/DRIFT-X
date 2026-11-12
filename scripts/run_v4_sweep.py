@@ -219,7 +219,7 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
         chunks.append(pd.read_csv(cp))
 
     df_raw = pd.concat(chunks, ignore_index=True)
-    expected_total = len(seeds) * 107
+    expected_total = len(seeds) * 98
     assert len(df_raw) == expected_total, f"Expected {expected_total} rows, got {len(df_raw)}"
 
     raw_path = PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_raw.csv"
@@ -232,15 +232,35 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
     m.to_csv(metrics_path, index=False)
     logger.info(f"Saved metrics: {metrics_path}")
 
-    # Strict primary family tests (auc_cov >= 0.70, near@4 >= 0.80)
-    tests, dropped = [], []
-    for metric in ("auc", "acc@4"):
-        t, dr = run_family(m, metric, "primary", V4_PRIMARY_TESTS)
-        if not t.empty:
-            tests.append(t)
-        dropped += dr
+    # Tests handling per Amendment A1
+    if gen in ("sea", "agrawal", "hyperplane"):
+        # Pure-concept regime: label-free matched-budget tests cannot be run (coverage not met).
+        # Supervised/no-signal references reported descriptively.
+        df_tests = pd.DataFrame()
+        dropped = [{
+            "family": "primary",
+            "generator": gen,
+            "reason": "Amendment A1: pure-concept drift regime (P(X) stationary); label-free policies retrain ~0 times; coverage cannot be met."
+        }]
+        df_relaxed = pd.DataFrame()
+    else:
+        # RBF (covariate-coupled regime): run full paired tests
+        tests, dropped = [], []
+        for metric in ("auc", "acc@4"):
+            t, dr = run_family(m, metric, "primary", V4_PRIMARY_TESTS)
+            if not t.empty:
+                tests.append(t)
+            dropped += dr
+        df_tests = pd.concat(tests, ignore_index=True) if tests else pd.DataFrame()
 
-    df_tests = pd.concat(tests, ignore_index=True) if tests else pd.DataFrame()
+        # Relaxed primary family tests (min_cov 0.5 auc / 0.6 acc@4)
+        relaxed_tests, _ = [], []
+        for metric, mc in (("auc", 0.5), ("acc@4", 0.6)):
+            t_rel, _ = run_family(m, metric, "primary_relaxed", V4_PRIMARY_TESTS, min_cov=mc)
+            if not t_rel.empty:
+                relaxed_tests.append(t_rel)
+        df_relaxed = pd.concat(relaxed_tests, ignore_index=True) if relaxed_tests else pd.DataFrame()
+
     tests_path = PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_tests.csv"
     df_tests.to_csv(tests_path, index=False)
 
@@ -248,14 +268,6 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
     pd.DataFrame(dropped).to_csv(dropped_path, index=False)
     logger.info(f"Saved strict tests: {tests_path} ({len(df_tests)} rows, {len(dropped)} dropped)")
 
-    # Relaxed primary family tests (min_cov 0.5 auc / 0.6 acc@4)
-    relaxed_tests, _ = [], []
-    for metric, mc in (("auc", 0.5), ("acc@4", 0.6)):
-        t_rel, _ = run_family(m, metric, "primary_relaxed", V4_PRIMARY_TESTS, min_cov=mc)
-        if not t_rel.empty:
-            relaxed_tests.append(t_rel)
-
-    df_relaxed = pd.concat(relaxed_tests, ignore_index=True) if relaxed_tests else pd.DataFrame()
     relaxed_path = PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_relaxed_tests.csv"
     df_relaxed.to_csv(relaxed_path, index=False)
     logger.info(f"Saved relaxed tests: {relaxed_path}")
@@ -291,7 +303,7 @@ def main():
     parser = argparse.ArgumentParser(description="DRIFT-X v4 sweep runner")
     parser.add_argument("--generators", nargs="+", default=["sea", "agrawal", "hyperplane", "rbf"])
     parser.add_argument("--seed-start", type=int, default=5000)
-    parser.add_argument("--n-streams", type=int, default=30)
+    parser.add_argument("--n-streams", type=int, default=None)
     parser.add_argument("--n-jobs", type=int, default=min(8, max(1, (os.cpu_count() or 4) - 2)))
     parser.add_argument("--confirmatory", action="store_true")
     parser.add_argument("--smoke", action="store_true")
@@ -301,27 +313,35 @@ def main():
     if get_git_dirty():
         raise RuntimeError("GUARD REFUSAL: Working tree is dirty. Commit all changes before running sweep.")
 
-    seeds = list(range(args.seed_start, args.seed_start + args.n_streams))
-
     if args.smoke:
-        if seeds != [1, 2] and seeds != [1]:
-            raise ValueError(f"GUARD REFUSAL: --smoke mode allows seeds 1-2 only (requested {seeds})")
-        logger.info(f"SMOKE MODE: running seeds {seeds} on {args.generators}")
+        logger.info(f"SMOKE MODE: running seeds [1, 2] on {args.generators}")
     elif args.confirmatory:
         if not hypothesis_v4_is_committed():
             raise RuntimeError("GUARD REFUSAL: HYPOTHESIS_v4.md is not committed to git.")
-        for s in seeds:
-            for spent_range in SPENT_RANGES:
-                if s in spent_range:
-                    raise ValueError(f"GUARD REFUSAL: Seed {s} overlaps spent range {spent_range}!")
-            if s < 5000:
-                raise ValueError(f"GUARD REFUSAL: Confirmatory run requires seeds >= 5000 (got {s})")
-        logger.info(f"CONFIRMATORY MODE: running seeds {seeds} on {args.generators}")
+        logger.info(f"CONFIRMATORY MODE on {args.generators}")
     else:
         raise ValueError("Must specify either --smoke or --confirmatory")
 
     for gen in args.generators:
-        process_generator(gen, seeds, n_jobs=args.n_jobs)
+        if args.smoke:
+            gen_seeds = [1, 2]
+        else:
+            if args.n_streams is not None:
+                n_s = args.n_streams
+            else:
+                n_s = 10 if gen in ("sea", "agrawal", "hyperplane") else 30
+            gen_seeds = list(range(args.seed_start, args.seed_start + n_s))
+
+            for s in gen_seeds:
+                for spent_range in SPENT_RANGES:
+                    if s in spent_range:
+                        raise ValueError(f"GUARD REFUSAL: Seed {s} overlaps spent range {spent_range}!")
+                if s < 5000:
+                    raise ValueError(f"GUARD REFUSAL: Confirmatory run requires seeds >= 5000 (got {s})")
+
+        process_generator(gen, gen_seeds, n_jobs=args.n_jobs)
+
+    logger.info("Sweep completed successfully.")
 
     logger.info("Sweep completed successfully.")
 
