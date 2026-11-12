@@ -142,11 +142,11 @@ def run_one_generic(
         "cp_recall_vis": rec_vis, "cp_recall_invis": rec_invis,
         "n_cps": len(cps), "cps": json.dumps([int(c) for c in cps]),
         "git_commit": get_git_commit(), "git_dirty": get_git_dirty(),
-        "frozen_hash": get_frozen_hash(), "grids_hash": GRIDS_HASH,
+        "frozen_hash": get_frozen_hash(), "grids_hash": V4_GRIDS_HASH,
     }
 
 
-def chunk_is_valid(chunk_path: Path, expected_rows: int = 107) -> bool:
+def chunk_is_valid(chunk_path: Path, expected_rows: int = 98) -> bool:
     """Verify chunk exists, has expected rows, and matches provenance."""
     if not chunk_path.exists():
         return False
@@ -158,7 +158,7 @@ def chunk_is_valid(chunk_path: Path, expected_rows: int = 107) -> bool:
             return False
         if df["frozen_hash"].iloc[0] != get_frozen_hash():
             return False
-        if df["grids_hash"].iloc[0] != GRIDS_HASH:
+        if df["grids_hash"].iloc[0] != V4_GRIDS_HASH:
             return False
         if bool(df["git_dirty"].iloc[0]):
             return False
@@ -168,26 +168,26 @@ def chunk_is_valid(chunk_path: Path, expected_rows: int = 107) -> bool:
 
 
 def run_stream_chunk(gen: str, seed: int, n_jobs: int) -> pd.DataFrame:
-    """Run all 107 jobs for a single stream and save chunk atomically."""
+    """Run all 98 jobs for a single stream and save chunk atomically."""
     parts_dir = PROJECT_ROOT / "results" / "v4" / "parts"
     parts_dir.mkdir(parents=True, exist_ok=True)
     chunk_path = parts_dir / f"{gen}_{seed}.csv"
 
-    if chunk_is_valid(chunk_path, 107):
+    if chunk_is_valid(chunk_path, 98):
         logger.info(f"Skipping completed chunk: {gen} seed {seed}")
         return pd.read_csv(chunk_path)
 
     logger.info(f"Generating stream: {gen} seed {seed}")
     df_stream, cps, cp_info = generate_standard_stream(gen, seed)
 
-    # Build 107 jobs for reduced policies
+    # Build 98 jobs for reduced policies (excluding adwin per Amendment A1)
     jobs = []
     for pol in REDUCED_POLICIES:
         sec, key, vals = GRIDS[pol]
         for val in vals:
             jobs.append((df_stream, cps, cp_info, seed, gen, pol, sec, key, val))
 
-    assert len(jobs) == 107, f"Expected 107 jobs, got {len(jobs)}"
+    assert len(jobs) == 98, f"Expected 98 jobs, got {len(jobs)}"
 
     results = Parallel(n_jobs=n_jobs, verbose=0)(
         delayed(run_one_generic)(*job) for job in jobs
