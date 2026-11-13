@@ -74,12 +74,12 @@ graph TD
 ## 🔬 Core Empirical Findings
 
 1. **No Detectable Difference Among Label-Free Triggers:**
-   - On decoupled streams ($N=30$), paired comparisons between importance-weighted KS (P7), DIS-fusion (P5), and unweighted KS (P2) yield no statistically significant difference (Holm $p \ge 0.673$).
+   - On decoupled streams ($N=30$), paired comparisons between importance-weighted KS (P7), DIS-fusion (P5), and unweighted KS (P2) yield no statistically significant difference in exploratory relaxed-coverage analysis (Holm $p \ge 0.673$, `results/decoupled_RELAXED_exploratory_tests.csv`). Under strict pre-specified coverage thresholds ($\ge 0.80$ Near@4, $\ge 0.70$ AUC), comparisons against P2 were dropped due to P2 operating-point coverage limitations (15 primary tests dropped; see `results/budget_curves_mixed_decoupled_s4000_4029_confirmatory_dropped_tests.csv`).
    - Bootstrap 95% confidence intervals at budget 4 (Acc@4) are $[-0.0015, +0.0258]$ for P5 vs P2 and $[-0.0048, +0.0207]$ for P7 vs P2. While true parity is not shown, differences beyond $\pm 0.01$ on AUC and $\pm 0.02$ on Acc@4 are ruled out by the data.
 2. **Fixed Schedule Parity:**
    - No label-free detector outperforms a simple periodic retraining schedule at matched budget (Holm $p = 0.955$ on AUC, $1.000$ on Acc@4).
 3. **The Coupled Generator Artifact:**
-   - In coupled benchmark generators, when formerly informative features rotate out of the concept pool and begin drifting, importance-weighted tests detect 93.2% of invisible concept shifts. In decoupled generators, recall collapses to 45.2% (chance: 43.4%).
+   - In the original (coupled) generator used in this study (`drift_mode='mixed'`), when formerly informative features rotate out of the concept pool and begin drifting, importance-weighted tests detect 93.2% of invisible concept shifts. In decoupled generators (`drift_mode='mixed_decoupled'`), recall collapses to 45.2% (chance: 43.1% coupled / 43.4% decoupled; see `results/v4/readme_discrepancies.md`).
 4. **Supervised vs. Label-Free:**
    - Under matched budgets at Acc@4, Page-Hinkley (P13) decisively outperforms label-free triggers by +3.1 to +3.5% (Holm $p \le 0.006$), whereas ADWIN does not achieve statistical significance at Acc@4 (Holm $p \ge 0.145$).
 5. **Real Stream Sensitivity Disparities:**

@@ -18,20 +18,20 @@ This repository implements **DRIFT-X**, an empirical evaluation framework that s
 1. **Matched Operating Budgets:** Dual-anchored continuous operating curves evaluated across dense exponential threshold sweeps to decouple trigger selectivity from brute-force compute frequency.
 2. **Strict Test-Then-Train Architecture:** Out-of-sample prequential evaluation on every temporal window prior to trigger decisions and model retraining.
 3. **Decoupled Benchmark Generator:** Eradication of the structural generator bleed-through artifact that caused synthetic concept shifts to masquerade as detectable input feature drift.
-4. **Pre-Registered Multiplicity Control:** Family-wise error rate control via the Holm-Bonferroni step-down procedure on pre-declared test families (`HYPOTHESIS_v3.md`) across $N=30$ independent streams.
+4. **Pre-Specified Multiplicity Control:** Family-wise error rate control via the Holm-Bonferroni step-down procedure on pre-specified test families (`HYPOTHESIS_v3.md`) across $N=30$ independent streams.
 
 ---
 
 ## 🔍 Core Scientific Discoveries
 
 ### 1. The Benchmark Generator Artifact & Empirical Control
-In standard synthetic concept drift generators (e.g., rotating random hyperplanes), harmless covariate drift is continuously injected into all features outside the currently informative set. When a concept shift occurs, previously informative features $\mathcal{S}_\text{inf}$ become uninformative and immediately begin drifting at the change point. Because historical model SHAP attributions are highest on $\mathcal{S}_\text{inf}$, importance-weighted two-sample tests detect massive drift at the change point, creating the illusion of label-free concept detection (**93.2% recall** on pure concept shifts vs. **43.4% chance**).
+In the original (coupled) generator used in this study (`drift_mode='mixed'`), harmless covariate drift is continuously injected into all features outside the currently informative set. When a concept shift occurs, previously informative features $\mathcal{S}_\text{inf}$ become uninformative and immediately begin drifting at the change point. Because historical model SHAP attributions are highest on $\mathcal{S}_\text{inf}$, importance-weighted two-sample tests detect massive drift at the change point, creating the illusion of label-free concept detection (**93.2% recall** on pure concept shifts vs. **43.1% chance**; see `results/v4/readme_discrepancies.md`).
 
 When we eliminate this artifact via the **Decoupled Generator** (`scripts/random_streams.py`)—strictly partitioning concept dynamics to features 0–5 and harmless covariate drift to features 6–14—invisible concept shift recall collapses to chance level (**45.2% vs. 43.4%**).
 
 ### 2. No Detectable Advantage Among Label-Free Triggers
-Across 30 independent decoupled streams ($N=30$, seeds 4000–4029) under pre-registered confirmatory evaluation:
-- Paired differences between importance-weighted KS (P7), multi-channel DIS-fusion (P5), and unweighted KS (P2) are statistically indistinguishable ($p_\text{Holm} \ge 0.673$).
+Across 30 independent decoupled streams ($N=30$, seeds 4000–4029) evaluated under pre-specified testing plans:
+- In exploratory relaxed-coverage analysis (`results/decoupled_RELAXED_exploratory_tests.csv`), paired differences between importance-weighted KS (P7), multi-channel DIS-fusion (P5), and unweighted KS (P2) are statistically indistinguishable ($p_\text{Holm} \ge 0.673$). Under the strict pre-specified coverage filter ($\ge 0.80$ for Near@4, $\ge 0.70$ for AUC), all primary comparisons against P2 were dropped due to P2 operating-point coverage limitations (15 primary tests dropped; see `results/budget_curves_mixed_decoupled_s4000_4029_confirmatory_dropped_tests.csv` and `results/v4/readme_discrepancies.md`).
 - The 95% bootstrap confidence interval for P5 vs P2 at budget 4 (Acc@4) is `[-0.0015, +0.0258]` and for Curve AUC is `[-0.0054, +0.0083]`. While the data cannot rule out true differences up to about $\pm 0.01$ on AUC and $\pm 0.02$ on Acc@4, the evidence fails to show superiority.
 - No label-free trigger outperforms a naive periodic fixed schedule (P1) at matched budget ($p_\text{Holm} = 0.955$ on AUC, $1.000$ on Acc@4).
 
@@ -158,7 +158,14 @@ The audit script inspects raw output CSVs, cross-checks commit hashes against th
 | **Independent Gaussian Null** | Synthetic Null | 95 windows $\times$ 5 seeds | Verified ($0/95$ alarms) | `28d0339c240d` | `bf22cc43067e` |
 | **Shuffled ELEC2 Null** | Shuffled Null | 95 windows $\times$ 5 seeds | Verified ($0/95$ alarms) | `28d0339c240d` | `bf22cc43067e` |
 
-*Transparency Note on Pre-Registration Timeline:* Development occurred across four stream looks: Seeds 1000–1029 (exploratory round 1), Seeds 2000–2029 (exploratory round 2), Seeds 3000–3029 (confirmatory round 1 before finding the artifact), and Seeds 4000–4029 (confirmatory evaluation on decoupled streams). `HYPOTHESIS_v3.md` was committed to git (commit `53861c3`) before running seeds 4000–4029.
+*Transparency Note on Pre-Specification and Look History:* Development and evaluation were structured across seven documented seed tiers:
+- **Seeds 1–10**: Initial tuning, unit tests, and sanity smoke tests.
+- **Seeds 1000–1029**: Exploratory look 1 (initial policy development).
+- **Seeds 2000–2029**: Exploratory look 2 (threshold and parameter tuning).
+- **Seeds 3000–3029**: Confirmatory look 1 on coupled streams (`HYPOTHESIS.md`), which uncovered the generator bleed-through artifact.
+- **Seeds 4000–4029**: Confirmatory look 2 on decoupled streams (`HYPOTHESIS_v3.md`), pre-specified and committed to git (commit `53861c3`) before running seeds 4000–4029.
+- **Seeds 5000–5029**: v4 standard benchmark generators (SEA, Agrawal, Hyperplane, Random RBF), pre-specified in `HYPOTHESIS_v4.md` / Amendment A1 (commit `4bdf4bc`) before running seeds 5000–5029.
+- **Seeds 6000–6019**: v4 dose-response coupling sweep ($c \in \{0.0, 0.25, 0.50, 1.0\}$), pre-specified in `HYPOTHESIS_v4.md` before running seeds 6000–6019.
 
 ---
 
