@@ -35,10 +35,28 @@ def get_stream_data(stream_type: str, seed: int):
         df, cps, cp_info = generate_standard_stream(stream_type, seed=seed)
     elif stream_type == "mixed_decoupled_v2":
         res = generate_random_drift_stream_v2(seed=seed, drift_mode="mixed_decoupled", coupling=0.0)
-        df, cps, cp_info = res if isinstance(res, tuple) else (res, res.attrs.get("cps", []), {})
+        if isinstance(res, tuple):
+            if len(res) == 3:
+                df, cps, cp_info = res
+            elif len(res) == 2:
+                df, cp_info = res
+                cps = sorted(list(cp_info.keys()))
+        else:
+            df = res
+            cps = df.attrs.get("cps", [])
+            cp_info = {}
     elif stream_type == "mixed_decoupled_v1":
         res = generate_random_drift_stream(seed=seed, drift_mode="mixed_decoupled")
-        df, cps, cp_info = res if isinstance(res, tuple) else (res, res.attrs.get("cps", []), {})
+        if isinstance(res, tuple):
+            if len(res) == 3:
+                df, cps, cp_info = res
+            elif len(res) == 2:
+                df, cp_info = res
+                cps = sorted(list(cp_info.keys()))
+        else:
+            df = res
+            cps = df.attrs.get("cps", [])
+            cp_info = {}
     else:
         raise ValueError(f"Unknown stream_type: {stream_type}")
     return df, cps, cp_info
