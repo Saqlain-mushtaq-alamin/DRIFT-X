@@ -21,6 +21,21 @@ os.environ["MPLCONFIGDIR"] = tempfile.gettempdir()
 import numpy as np
 import pandas as pd
 from joblib import Parallel, delayed
+import sklearn.model_selection
+
+# Safe fallback for minority class count < 2 (Bug Entry 3 in results/v4/BUGS.md)
+_orig_train_test_split = sklearn.model_selection.train_test_split
+
+
+def _safe_train_test_split(*arrays, **options):
+    if "stratify" in options and options["stratify"] is not None:
+        strat = options["stratify"]
+        if hasattr(strat, "value_counts") and (strat.value_counts().min() < 2):
+            options["stratify"] = None
+    return _orig_train_test_split(*arrays, **options)
+
+
+sklearn.model_selection.train_test_split = _safe_train_test_split
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 if str(PROJECT_ROOT) not in sys.path:
@@ -127,6 +142,7 @@ def run_one_generic(
         if sec == "fusion" and key == "dis_threshold":
             cfg["fusion"]["fixed_threshold"] = val
 
+    sklearn.model_selection.train_test_split = _safe_train_test_split
     ev = ExperimentRunner(cfg).run_all(df_override=df, output_filename=f"temp_v4_{gen}_{s}_{pol}.csv")
     ev_active = ev[ev["window_id"] > 0]
 
