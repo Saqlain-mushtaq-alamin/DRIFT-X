@@ -9,7 +9,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 
 def evaluate_d1_for_generator(gen: str, gen_name: str) -> list[str]:
     """Evaluate Rule D1 for a single generator reading from its test and dropped_test CSVs."""
-    out = [f"### Generator: {gen_name}"]
+    out = [f"### Generator: {gen_name} (seeds: 7000-7029, N=30)"]
 
     df_strict = pd.read_csv(PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_tests.csv")
     df_relaxed = pd.read_csv(PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_relaxed_tests.csv")
@@ -86,10 +86,30 @@ def main():
     lines.append("Decision rule: 'Equivalence supported' iff the 90% bootstrap CI lies inside the pre-specified margin (+/-0.01 for AUC, +/-0.02 for Acc@4); otherwise 'not supported'.")
     lines.append("")
 
-    df_tost = pd.read_csv(PROJECT_ROOT / "results" / "v4" / "tost_v3.csv")
-    for idx, r in df_tost.iterrows():
+    # 1. Post-hoc on spent seeds 4000-4029
+    lines.append("### Post-Hoc on Spent Seeds 4000–4029 (Decoupled Benchmark, seeds: 4000-4029)")
+    lines.append("")
+    df_tost_v3 = pd.read_csv(PROJECT_ROOT / "results" / "v4" / "tost_v3.csv")
+    for idx, r in df_tost_v3.iterrows():
         comp = f"{r['ref']} vs {r['vs']}"
-        lines.append(f"- **{comp} ({r['metric']}, margin +/-{r['margin_hi']:.2f})**: {r['verdict']} (90% CI: `[{r['ci_90_lo']:.4f}, {r['ci_90_hi']:.4f}]`)")
+        lines.append(f"- **{comp} ({r['metric']}, margin +/-{r['margin_hi']:.2f}, seeds: 4000-4029)**: {r['verdict']} (90% CI: `[{r['ci_90_lo']:.4f}, {r['ci_90_hi']:.4f}]`)")
+    lines.append("")
+
+    # 2. Confirmatory 7000-series on standard generators
+    lines.append("### Confirmatory Seeds 7000–7029 (Standard Generators, Amendment A2, seeds: 7000-7029)")
+    lines.append("")
+    tost_7000_path = PROJECT_ROOT / "results" / "v4" / "tost_7000.csv"
+    if tost_7000_path.exists():
+        df_tost_7000 = pd.read_csv(tost_7000_path)
+        for gen in ["sea", "agrawal", "hyperplane", "rbf"]:
+            gen_sub = df_tost_7000[df_tost_7000["generator"] == gen]
+            if not gen_sub.empty:
+                lines.append(f"#### Generator: {gen.upper()} (seeds: 7000-7029, N=30)")
+                lines.append("")
+                for _, r in gen_sub.iterrows():
+                    comp = f"{r['ref']} vs {r['vs']}"
+                    lines.append(f"- **{comp} ({r['metric']}, margin +/-{r['margin_hi']:.2f})**: {r['verdict']} (90% CI: `[{r['ci_90_lo']:.5f}, {r['ci_90_hi']:.5f}]`)")
+                lines.append("")
     lines.append("")
 
     # -------------------------------------------------------------------------
@@ -123,7 +143,7 @@ def main():
         lines.append("**Finding**: no above-chance recall in standard generators.")
     lines.append("")
 
-    lines.append("### Dose-Response Table (Reported without verdict per D3/D4):")
+    lines.append("### Dose-Response Table (seeds: 6000-6019, N=20 paired, Reported without verdict per D3/D4):")
     lines.append("")
     df_dose = pd.read_csv(PROJECT_ROOT / "results" / "v4" / "dose_response_summary.csv")
     lines.append(df_dose[["c", "policy", "invisible recall at budget ~4", "chance level", "n_streams"]].to_markdown(index=False))

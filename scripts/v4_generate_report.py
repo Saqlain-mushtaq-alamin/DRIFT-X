@@ -96,25 +96,31 @@ def main():
         lines.append("")
 
     # 6. Standard Generator Confirmatory Sweeps
-    lines.append("## 6. Confirmatory Standard Generator Sweeps (Phase 5)")
+    lines.append("## 6. Confirmatory Standard Generator Sweeps (Phase 5, Amendment A2 Seeds 7000–7029)")
+    lines.append("")
+    lines.append("Confirmatory evaluation on standard synthetic drift benchmarks under pre-registered Amendment A2 protocol ($N=30$ independent streams per generator, seeds 7000–7029, 120 streams total). All streams generated via `scripts/standard_streams_v2.py` with sequential stream iterators, verified zero window duplication, and change-point covariate visibility objectively computed from $X$ ($D/D_\\text{crit} \\ge 1.0$).")
     lines.append("")
 
     generators = [
-        ("sea", "SEA Generator (Pure-Concept Shift, P(X) Stationary)"),
-        ("agrawal", "Agrawal Generator (Pure-Concept Shift, P(X) Stationary)"),
-        ("hyperplane", "Hyperplane Generator (Pure-Concept Shift, P(X) Stationary)"),
-        ("rbf", "Random RBF Generator (Covariate-Coupled Drift)"),
+        ("sea", "SEA Generator (Amendment A2 Seeds 7000–7029, N=30)", "Covariate-invisible concept drift (mean feature $D/D_\\text{crit} < 1.0$ at all change points; 0/85 visible)."),
+        ("agrawal", "Agrawal Generator (Amendment A2 Seeds 7000–7029, N=30)", "Covariate-invisible concept drift (mean feature $D/D_\\text{crit} < 1.0$ at all change points; 0/85 visible)."),
+        ("hyperplane", "Hyperplane Generator (Amendment A2 Seeds 7000–7029, N=30)", "Covariate-invisible concept drift (mean feature $D/D_\\text{crit} < 1.0$ at all change points; 0/85 visible)."),
+        ("rbf", "Random RBF Generator (Amendment A2 Seeds 7000–7029, N=30)", "Covariate-coupled concept drift (mean feature $D/D_\\text{crit} \\ge 1.0$ at all change points; 85/85 visible)."),
     ]
 
-    for gen, label in generators:
-        lines.append(f"### 6.{generators.index((gen, label))+1} {label}")
+    for gen, label, regime_desc in generators:
+        lines.append(f"### 6.{generators.index((gen, label, regime_desc))+1} {label}")
+        lines.append("")
+        lines.append(f"> **Regime & Provenance**: {regime_desc} Evaluated on seeds 7000–7029 ($N=30$) with reduced policy grid (9 policies, 98 jobs/stream, grid hash `475a5bd1d745`).")
         lines.append("")
         df_sum = load_csv(f"results/v4/budget_{gen}_summary.csv")
-        if not df_sum.empty:
-            lines.append("#### Operating Curve Summary Table")
-            lines.append("")
-            lines.append(df_sum.to_markdown(index=False))
-            lines.append("")
+        assert not df_sum.empty, f"Missing summary CSV for {gen}!"
+        assert (df_sum["n_streams"] == 30).all(), f"Mismatch: expected n_streams=30 for {gen}, got {df_sum['n_streams'].unique()}!"
+
+        lines.append("#### Operating Curve Summary Table")
+        lines.append("")
+        lines.append(df_sum.to_markdown(index=False))
+        lines.append("")
 
         df_tests = load_csv(f"results/v4/budget_{gen}_tests.csv")
         if not df_tests.empty:
