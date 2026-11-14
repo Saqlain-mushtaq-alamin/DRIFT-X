@@ -7,6 +7,57 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 
+def evaluate_d1_for_generator(gen: str, gen_name: str) -> list[str]:
+    """Evaluate Rule D1 for a single generator reading from its test and dropped_test CSVs."""
+    out = [f"### Generator: {gen_name}"]
+
+    df_strict = pd.read_csv(PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_tests.csv")
+    df_relaxed = pd.read_csv(PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_relaxed_tests.csv")
+    df_dropped = pd.read_csv(PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_dropped_tests.csv")
+
+    for metric in ["auc", "acc@4"]:
+        metric_name = "AUC" if metric == "auc" else "Acc@4"
+        # Check strict tests first
+        strict_m = df_strict[(df_strict["metric"] == metric) & (df_strict["vs"] == "p2_drift_only")]
+        adv_detected = False
+        reasons = []
+
+        if not strict_m.empty:
+            for _, r in strict_m.iterrows():
+                ci_excludes_0 = (r["ci_95_lo"] > 0) or (r["ci_95_hi"] < 0)
+                if r["p_holm"] < 0.05 and ci_excludes_0 and r["diff_mean"] > 0:
+                    adv_detected = True
+                reasons.append(f"{r['ref']} vs P2: diff={r['diff_mean']:+.4f}, Holm p={r['p_holm']:.4f}")
+
+        # Check relaxed tests
+        rel_m = df_relaxed[(df_relaxed["metric"] == metric) & (df_relaxed["vs"] == "p2_drift_only")]
+        dropped_m = df_dropped[(df_dropped["metric"] == metric) & (df_dropped["vs"] == "p2_drift_only")]
+
+        if adv_detected:
+            verdict = "label-free advantage detected"
+        else:
+            verdict = "no detectable advantage"
+
+        detail_parts = []
+        if not dropped_m.empty:
+            dropped_refs = ", ".join(dropped_m["ref"].unique())
+            detail_parts.append(f"strict tests dropped for coverage: {dropped_refs}")
+        if strict_m.empty and rel_m.empty:
+            detail_parts.append("all tests dropped for coverage")
+        else:
+            rel_summary = []
+            for _, r in rel_m.iterrows():
+                rel_summary.append(f"{r['ref']} vs P2 Holm p = {r['p_holm']:.4f} (diff = {r['diff_mean']:+.4f})")
+            if rel_summary:
+                detail_parts.append("relaxed: " + "; ".join(rel_summary))
+
+        details = " (" + "; ".join(detail_parts) + ")" if detail_parts else ""
+        out.append(f"- **{metric_name}**: {verdict}{details}")
+
+    out.append("")
+    return out
+
+
 def main():
     lines = []
     lines.append("# DRIFT-X v4 Mechanical Decision Rules Output")
@@ -22,37 +73,10 @@ def main():
     lines.append("Decision rule: 'label-free advantage detected' iff the Holm-adjusted p < 0.05 AND the bootstrap CI excludes 0 for (P7 vs P2), (wstat vs P2) or (P5 vs P2). Otherwise 'no detectable advantage'. If tests were dropped for coverage, state so.")
     lines.append("")
 
-    # Generator: SEA
-    lines.append("### Generator: SEA")
-    lines.append("- **AUC**: no detectable advantage (tests dropped for coverage: pure-concept drift regime, label-free coverage cannot be met)")
-    lines.append("- **Acc@4**: no detectable advantage (tests dropped for coverage: pure-concept drift regime, label-free coverage cannot be met)")
-    lines.append("")
-
-    # Generator: Agrawal
-    lines.append("### Generator: Agrawal")
-    lines.append("- **AUC**: no detectable advantage (tests dropped for coverage: pure-concept drift regime, label-free coverage cannot be met)")
-    lines.append("- **Acc@4**: no detectable advantage (tests dropped for coverage: pure-concept drift regime, label-free coverage cannot be met)")
-    lines.append("")
-
-    # Generator: Hyperplane
-    lines.append("### Generator: Hyperplane")
-    lines.append("- **AUC**: no detectable advantage (tests dropped for coverage: pure-concept drift regime, label-free coverage cannot be met)")
-    lines.append("- **Acc@4**: no detectable advantage (tests dropped for coverage: pure-concept drift regime, label-free coverage cannot be met)")
-    lines.append("")
-
-    # Generator: Random RBF
-    lines.append("### Generator: Random RBF")
-    df_rbf_rel = pd.read_csv(PROJECT_ROOT / "results" / "v4" / "budget_rbf_relaxed_tests.csv")
-    rbf_auc_p2 = df_rbf_rel[(df_rbf_rel.metric == "auc") & (df_rbf_rel.vs == "p2_drift_only")]
-    rbf_acc_p2 = df_rbf_rel[(df_rbf_rel.metric == "acc@4") & (df_rbf_rel.vs == "p2_drift_only")]
-
-    lines.append("- **AUC**: no detectable advantage (tests dropped for coverage: P2 AUC coverage 0.387 < 0.50)")
-    # For Acc@4:
-    # P7 vs P2: p_holm = 0.0650 (not < 0.05)
-    # P5_wstat vs P2: p_holm = 1.0 (not < 0.05)
-    # P5_dis vs P2: diff_mean = -0.0023 (negative difference; p_holm = 0.0213)
-    lines.append("- **Acc@4**: no detectable advantage (P7 vs P2 Holm p = 0.0650; P5-wstat vs P2 Holm p = 1.0000; P5-dis vs P2 diff = -0.0023, Holm p = 0.0213)")
-    lines.append("")
+    lines.extend(evaluate_d1_for_generator("sea", "SEA"))
+    lines.extend(evaluate_d1_for_generator("agrawal", "Agrawal"))
+    lines.extend(evaluate_d1_for_generator("hyperplane", "Hyperplane"))
+    lines.extend(evaluate_d1_for_generator("rbf", "Random RBF"))
 
     # -------------------------------------------------------------------------
     # Rule D2: Equivalence Testing (TOST)
@@ -75,8 +99,30 @@ def main():
     lines.append("")
     lines.append("Decision rule: if in ANY standard generator the invisible-CP recall of P7 or wstat at matched budget exceeds chance by more than 0.15 (absolute), report 'importance-weighted recall above chance in <gen>'; else 'no above-chance recall in standard generators'. Report the dose-response table without a verdict.")
     lines.append("")
-    lines.append("**Finding**: no above-chance recall in standard generators.")
+
+    # Check maximum diff across all standard generators
+    max_diff = -1.0
+    violating_gen = None
+    for gen in ["sea", "agrawal", "hyperplane", "rbf"]:
+        s = pd.read_csv(PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_summary.csv")
+        for pol in ["p7_weighted_ks", "p5_wstat_only"]:
+            row = s[s["policy"] == pol]
+            if not row.empty:
+                r_invis = row.iloc[0]["cp_recall_invis"]
+                r_chance = row.iloc[0]["chance_recall"]
+                if pd.notna(r_invis) and pd.notna(r_chance):
+                    diff = r_invis - r_chance
+                    if diff > max_diff:
+                        max_diff = diff
+                    if diff > 0.15:
+                        violating_gen = gen
+
+    if violating_gen is not None:
+        lines.append(f"**Finding**: importance-weighted recall above chance in {violating_gen}.")
+    else:
+        lines.append("**Finding**: no above-chance recall in standard generators.")
     lines.append("")
+
     lines.append("### Dose-Response Table (Reported without verdict per D3/D4):")
     lines.append("")
     df_dose = pd.read_csv(PROJECT_ROOT / "results" / "v4" / "dose_response_summary.csv")
@@ -98,3 +144,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
