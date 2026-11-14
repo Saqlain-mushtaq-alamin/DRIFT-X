@@ -195,6 +195,33 @@ def run_item_4() -> pd.DataFrame:
     ]
     policies = ["p2_drift_only", "p7_weighted_ks", "p5_wstat_only", "p5_dis_fused", "p13_page_hinkley"]
 
+    # Precompute invisible CPs per seed
+    invis_cps_map = {}
+    for ds_name, ds_type, m_path, raw_path, seeds in datasets:
+        invis_cps_map[ds_name] = {}
+        seed_list = list(seeds)
+        if ds_type == "standard":
+            raw_df = pd.read_csv(PROJECT_ROOT / raw_path)
+            s_cps = raw_df.groupby("stream")["cps"].first().to_dict()
+            for s in seed_list:
+                cps_list = json.loads(s_cps[s]) if s in s_cps and pd.notna(s_cps[s]) else []
+                if ds_name == "sea":
+                    # Seed 7027 has CP 12 visible, all others invisible
+                    if s == 7027:
+                        invis_cps_map[ds_name][s] = max(0, len(cps_list) - 1)
+                    else:
+                        invis_cps_map[ds_name][s] = len(cps_list)
+                elif ds_name in ("agrawal", "hyperplane"):
+                    invis_cps_map[ds_name][s] = len(cps_list)
+                else: # rbf
+                    invis_cps_map[ds_name][s] = 0
+        else: # dose_response
+            coupling = float(ds_name.split("_")[1])
+            for s in seed_list:
+                _, cps, cp_info = generate_random_drift_stream_v2(s, drift_mode="mixed_decoupled", coupling=coupling, return_info=True)
+                invis_cps = [c for c in cps if not cp_info.get(c, False)]
+                invis_cps_map[ds_name][s] = len(invis_cps)
+
     records = []
 
     for ds_name, ds_type, m_path, raw_path, seeds in datasets:
@@ -215,25 +242,19 @@ def run_item_4() -> pd.DataFrame:
             # 1. Standard matched point (|retrains - 4| <= 1)
             # Per-stream status: diff if matched and has invis, else None
             stream_diffs = {}
-            stream_events = {}
             for s in seed_list:
                 if s in sub_m.index:
                     row = sub_m.loc[s]
                     if pd.notna(row["k_matched"]) and pd.notna(row["cp_recall_invis"]) and pd.notna(row["chance_recall"]):
                         stream_diffs[s] = float(row["cp_recall_invis"] - row["chance_recall"])
-                        # count events
-                        cps = json.loads(row["cps"]) if "cps" in row and pd.notna(row["cps"]) else []
-                        stream_events[s] = len(cps)
                     else:
                         stream_diffs[s] = np.nan
-                        stream_events[s] = 0
                 else:
                     stream_diffs[s] = np.nan
-                    stream_events[s] = 0
 
             contributing_streams = [s for s, d in stream_diffs.items() if pd.notna(d)]
             n_contrib = len(contributing_streams)
-            n_events = sum(stream_events[s] for s in contributing_streams)
+            n_events = sum(invis_cps_map[ds_name].get(s, 0) for s in contributing_streams)
 
             n_excluded_unmatched = 0
             n_excluded_no_invis = 0
