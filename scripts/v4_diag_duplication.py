@@ -39,8 +39,8 @@ def get_stream_data(stream_type: str, seed: int):
             if len(res) == 3:
                 df, cps, cp_info = res
             elif len(res) == 2:
-                df, cp_info = res
-                cps = sorted(list(cp_info.keys()))
+                df, cps = res
+                cp_info = {cp: False for cp in cps}
         else:
             df = res
             cps = df.attrs.get("cps", [])
@@ -51,8 +51,8 @@ def get_stream_data(stream_type: str, seed: int):
             if len(res) == 3:
                 df, cps, cp_info = res
             elif len(res) == 2:
-                df, cp_info = res
-                cps = sorted(list(cp_info.keys()))
+                df, cps = res
+                cp_info = {cp: False for cp in cps}
         else:
             df = res
             cps = df.attrs.get("cps", [])
