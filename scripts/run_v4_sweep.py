@@ -42,6 +42,8 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from driftx.experiment.runner import ExperimentRunner, get_git_commit, get_git_dirty, get_frozen_hash
+import driftx.training.trainer
+driftx.training.trainer.train_test_split = _safe_train_test_split
 from driftx.experiment.load_config import load_frozen
 from scripts.run_budget_curves import (
     GRIDS, GRIDS_HASH, compute_metrics, run_family, cp_scores,
@@ -143,6 +145,7 @@ def run_one_generic(
             cfg["fusion"]["fixed_threshold"] = val
 
     sklearn.model_selection.train_test_split = _safe_train_test_split
+    driftx.training.trainer.train_test_split = _safe_train_test_split
     ev = ExperimentRunner(cfg).run_all(df_override=df, output_filename=f"temp_v4_{gen}_{s}_{pol}.csv")
     ev_active = ev[ev["window_id"] > 0]
 
