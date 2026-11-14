@@ -10,6 +10,9 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
+import unittest.mock
+sys.modules['cv2'] = unittest.mock.MagicMock()
+
 from driftx.experiment.runner import get_git_commit, get_git_dirty, get_frozen_hash
 
 
