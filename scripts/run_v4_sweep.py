@@ -32,7 +32,7 @@ from scripts.run_budget_curves import (
     GRIDS, GRIDS_HASH, compute_metrics, run_family, cp_scores,
     MIN_COV_ACC4, MIN_COV_AUC, chance_level
 )
-from scripts.standard_streams import generate_standard_stream
+from scripts.standard_streams_v2 import generate_standard_stream_v2, assert_no_duplication
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(message)s")
 logger = logging.getLogger("V4Sweep")
@@ -61,6 +61,8 @@ SPENT_RANGES = [
     range(2000, 2030),  # v2 tuning
     range(3000, 3030),  # v2 confirmatory / v3 look
     range(4000, 4030),  # v3 confirmatory / v4 look
+    range(5000, 5030),  # v4 spent / invalid standard generator look (A1)
+    range(6000, 6020),  # v4 dose-response look (Phase 6)
 ]
 
 V4_PRIMARY_TESTS = {
@@ -176,7 +178,8 @@ def run_stream_chunk(gen: str, seed: int, n_jobs: int) -> pd.DataFrame:
         return pd.read_csv(chunk_path)
 
     logger.info(f"Generating stream: {gen} seed {seed}")
-    df_stream, cps, cp_info = generate_standard_stream(gen, seed)
+    df_stream, cps, cp_info = generate_standard_stream_v2(gen, seed)
+    assert_no_duplication(df_stream, n_windows=24)
 
     # Build 98 jobs for reduced policies (excluding adwin per Amendment A1)
     jobs = []
@@ -230,37 +233,23 @@ def process_generator(gen: str, seeds: List[int], n_jobs: int):
     m.to_csv(metrics_path, index=False)
     logger.info(f"Saved metrics: {metrics_path}")
 
-    # Tests handling per Amendment A1
+    # Tests handling: full strict and relaxed paired tests across ALL generators
     test_cols = ["family", "metric", "ref", "vs", "n", "diff_mean", "ci_95_lo", "ci_95_hi", "stat", "p_val", "p_holm", "wins", "losses", "ties"]
-    if gen in ("sea", "agrawal", "hyperplane"):
-        # Pure-concept regime: label-free matched-budget tests cannot be run (coverage not met).
-        # Supervised/no-signal references reported descriptively.
-        df_tests = pd.DataFrame(columns=test_cols)
-        dropped = [{
-            "family": "primary",
-            "metric": "all",
-            "ref": "label_free",
-            "vs": "baselines",
-            "reason": "Amendment A1: pure-concept drift regime (P(X) stationary); label-free policies retrain ~0 times; coverage cannot be met."
-        }]
-        df_relaxed = pd.DataFrame(columns=test_cols)
-    else:
-        # RBF (covariate-coupled regime): run full paired tests
-        tests, dropped = [], []
-        for metric in ("auc", "acc@4"):
-            t, dr = run_family(m, metric, "primary", V4_PRIMARY_TESTS)
-            if not t.empty:
-                tests.append(t)
-            dropped += dr
-        df_tests = pd.concat(tests, ignore_index=True) if tests else pd.DataFrame(columns=test_cols)
+    tests, dropped = [], []
+    for metric in ("auc", "acc@4"):
+        t, dr = run_family(m, metric, "primary", V4_PRIMARY_TESTS)
+        if not t.empty:
+            tests.append(t)
+        dropped += dr
+    df_tests = pd.concat(tests, ignore_index=True) if tests else pd.DataFrame(columns=test_cols)
 
-        # Relaxed primary family tests (min_cov 0.5 auc / 0.6 acc@4)
-        relaxed_tests, _ = [], []
-        for metric, mc in (("auc", 0.5), ("acc@4", 0.6)):
-            t_rel, _ = run_family(m, metric, "primary_relaxed", V4_PRIMARY_TESTS, min_cov=mc)
-            if not t_rel.empty:
-                relaxed_tests.append(t_rel)
-        df_relaxed = pd.concat(relaxed_tests, ignore_index=True) if relaxed_tests else pd.DataFrame(columns=test_cols)
+    # Relaxed primary family tests (min_cov 0.5 auc / 0.6 acc@4)
+    relaxed_tests, _ = [], []
+    for metric, mc in (("auc", 0.5), ("acc@4", 0.6)):
+        t_rel, _ = run_family(m, metric, "primary_relaxed", V4_PRIMARY_TESTS, min_cov=mc)
+        if not t_rel.empty:
+            relaxed_tests.append(t_rel)
+    df_relaxed = pd.concat(relaxed_tests, ignore_index=True) if relaxed_tests else pd.DataFrame(columns=test_cols)
 
     tests_path = PROJECT_ROOT / "results" / "v4" / f"budget_{gen}_tests.csv"
     df_tests.to_csv(tests_path, index=False)
@@ -303,8 +292,8 @@ def hypothesis_v4_is_committed() -> bool:
 def main():
     parser = argparse.ArgumentParser(description="DRIFT-X v4 sweep runner")
     parser.add_argument("--generators", nargs="+", default=["sea", "agrawal", "hyperplane", "rbf"])
-    parser.add_argument("--seed-start", type=int, default=5000)
-    parser.add_argument("--n-streams", type=int, default=None)
+    parser.add_argument("--seed-start", type=int, default=7000)
+    parser.add_argument("--n-streams", type=int, default=30)
     parser.add_argument("--n-jobs", type=int, default=min(8, max(1, (os.cpu_count() or 4) - 2)))
     parser.add_argument("--confirmatory", action="store_true")
     parser.add_argument("--smoke", action="store_true")
@@ -319,7 +308,7 @@ def main():
     elif args.confirmatory:
         if not hypothesis_v4_is_committed():
             raise RuntimeError("GUARD REFUSAL: HYPOTHESIS_v4.md is not committed to git.")
-        logger.info(f"CONFIRMATORY MODE on {args.generators}")
+        logger.info(f"CONFIRMATORY MODE on {args.generators} (seeds {args.seed_start}..{args.seed_start + args.n_streams - 1})")
     else:
         raise ValueError("Must specify either --smoke or --confirmatory")
 
@@ -327,22 +316,16 @@ def main():
         if args.smoke:
             gen_seeds = [1, 2]
         else:
-            if args.n_streams is not None:
-                n_s = args.n_streams
-            else:
-                n_s = 10 if gen in ("sea", "agrawal", "hyperplane") else 30
-            gen_seeds = list(range(args.seed_start, args.seed_start + n_s))
+            gen_seeds = list(range(args.seed_start, args.seed_start + args.n_streams))
 
             for s in gen_seeds:
                 for spent_range in SPENT_RANGES:
                     if s in spent_range:
                         raise ValueError(f"GUARD REFUSAL: Seed {s} overlaps spent range {spent_range}!")
-                if s < 5000:
-                    raise ValueError(f"GUARD REFUSAL: Confirmatory run requires seeds >= 5000 (got {s})")
+                if s < 7000:
+                    raise ValueError(f"GUARD REFUSAL: Confirmatory run under Amendment A2 requires seeds >= 7000 (got {s})")
 
         process_generator(gen, gen_seeds, n_jobs=args.n_jobs)
-
-    logger.info("Sweep completed successfully.")
 
     logger.info("Sweep completed successfully.")
 

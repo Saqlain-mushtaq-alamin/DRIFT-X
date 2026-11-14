@@ -15,10 +15,10 @@ To eliminate confirmation bias, data peeking, and selective reporting, evaluatio
 2. **Look 2 (Confirmatory v2, Seeds 2000–2029)**: Evaluated under `HYPOTHESIS_v2.md`.
 3. **Look 3 (Confirmatory v3 Look, Seeds 3000–3029)**: Evaluated under `HYPOTHESIS_v3.md`; identified the change-point covariate-bleed artifact in legacy `mixed` streams and motivated the design of the decoupled generator (`mixed_decoupled`).
 4. **Look 4 (Decoupled Confirmatory Look, Seeds 4000–4029)**: Confirmatory evaluation on `mixed_decoupled`; revealed that when harmless covariate drift is isolated to non-concept features, pre-registered label-free advantage tests cannot achieve sufficient budget coverage, and exploratory relaxed tests show equivalence with baselines ($p_{\text{Holm}} \ge 0.673$).
-5. **Spent Seed Policy (Rule R3)**: Seeds 1–10 (tuning/smoke only), 1000–1029, 2000–2029, 3000–3029, and 4000–4029 are permanently spent. No new confirmatory claims may be derived from them.
+5. **Spent Seed Policy (Rule R3)**: Seeds 1–10 (tuning/smoke only), 1000–1029, 2000–2029, 3000–3029, 4000–4029, and 5000–5029 (invalidated standard look; see Amendment A2) are permanently spent. No new confirmatory claims may be derived from them.
 6. **Fresh v4 Evaluation Seeds**:
-   - Standard synthetic generators: Seeds **5000–5029** ($N=10$ for pure-concept streams, $N=30$ for covariate-coupled streams).
-   - Dose-response streams: Seeds **6000–6019** ($N=20$).
+   - Standard synthetic generators: Seeds **7000–7029** ($N=30$ for each generator: `sea`, `agrawal`, `hyperplane`, `rbf`, registered under Amendment A2).
+   - Dose-response streams: Seeds **6000–6019** ($N=20$, registered under Amendment A1).
 
 ---
 
@@ -122,3 +122,23 @@ Evaluated across two primary metrics:
 ## 9. Amendment Policy
 
 Any future modifications must be appended as dated amendments before running the affected seed tier. Results produced prior to an amendment retain the labels and registration status under which they were executed.
+
+---
+
+## 10. Amendment A2 (Stream Generator Fix & Confirmatory Re-Registration)
+
+**Date**: November 14, 2026  
+**Context**: Executed after Diagnostic D2 revealed that `scripts/standard_streams.py` duplicated every window within concept segments due to River's iterator reset, and strictly BEFORE observing any result from seeds 7000+.
+
+### Findings & Invalidation:
+1. **Prior Smoke Invalidation**: The expectation in Amendment A1 that label-free policies retrain ~0 times on pure-concept generators (`sea`, `agrawal`, `hyperplane`) was formed from a buggy smoke run where River's generator reset per window, repeating the first 1,500 samples identically within each segment.
+2. **Invalidation of 5000-series Seeds**: Confirmatory seeds 5000–5029 for standard generators run with `scripts/standard_streams.py` are invalidated and quarantined to `results/v4/INVALID_phase5_duplication/`. They are permanently spent.
+3. **Replacement Confirmatory Seeds**: Fresh confirmatory seeds for standard generators (`sea`, `agrawal`, `hyperplane`, `rbf`) are **7000–7029** ($N = 30$ streams per generator, total 120 streams).
+
+### Pre-Specified Protocol Adjustments:
+1. **Generator Implementation**: All standard streams are generated using `scripts/standard_streams_v2.py`, which advances River stream iterators sequentially across windows (`it = iter(gen)` per segment, pulling $n$ samples via `itertools.islice(it, n)`), creating a new generator object with a fresh seed strictly at change points. `assert_no_duplication(df, n_windows)` is enforced inside the generator and prior to every run.
+2. **Covariate Visibility Rule**: Across ALL four standard generators (`sea`, `agrawal`, `hyperplane`, `rbf`), `cp_info` is computed strictly from $X$ only: a change point is defined as **covariate-visible** if the mean over features of $D/D_{\text{crit}}$ (two-sample KS between window $cp-1$ and window $cp$) is $\ge 1.0$; otherwise **invisible**.
+3. **Policy Evaluation & Testing**:
+   - The same reduced policy set (9 policies, 98 jobs/stream, grid hash `475a5bd1d745`) is evaluated across all four generators.
+   - Primary family strict and relaxed paired tests (the 5 pre-declared comparisons: P7 vs P2, wstat vs P2, P5 vs P2, P5 vs P1, P7 vs P1 for AUC and acc@4) are executed for ALL four generators (`sea`, `agrawal`, `hyperplane`, `rbf`).
+   - No directional expectation is assumed for label-free policies beyond mechanical reporting of the pre-specified decision rules D1–D4.

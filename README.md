@@ -164,8 +164,9 @@ The audit script inspects raw output CSVs, cross-checks commit hashes against th
 - **Seeds 2000–2029**: Exploratory look 2 (threshold and parameter tuning).
 - **Seeds 3000–3029**: Confirmatory look 1 on coupled streams (`HYPOTHESIS.md`), which uncovered the generator bleed-through artifact.
 - **Seeds 4000–4029**: Confirmatory look 2 on decoupled streams (`HYPOTHESIS_v3.md`), pre-specified and committed to git (commit `53861c3`) before running seeds 4000–4029.
-- **Seeds 5000–5029**: v4 standard benchmark generators (SEA, Agrawal, Hyperplane, Random RBF), pre-specified in `HYPOTHESIS_v4.md` / Amendment A1 (commit `4bdf4bc`) before running seeds 5000–5029.
+- **Seeds 5000–5029**: [INVALID / QUARANTINED] Standard benchmark look (invalidated by segment duplication bug in River generator loop; quarantined to `results/v4/INVALID_phase5_duplication/`).
 - **Seeds 6000–6019**: v4 dose-response coupling sweep ($c \in \{0.0, 0.25, 0.50, 1.0\}$), pre-specified in `HYPOTHESIS_v4.md` before running seeds 6000–6019.
+- **Seeds 7000–7029**: v4 standard benchmark generators (SEA, Agrawal, Hyperplane, Random RBF), pre-specified in `HYPOTHESIS_v4.md` / Amendment A2 before running seeds 7000–7029 with `standard_streams_v2.py`.
 
 ---
 
