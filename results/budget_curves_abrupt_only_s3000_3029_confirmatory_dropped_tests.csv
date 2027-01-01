@@ -1,0 +1,47 @@
+family,metric,ref,vs,reason
+primary,auc,p5_dis_fused,p2_drift_only,"coverage p5_dis_fused=0.37, p2_drift_only=0.67 < 0.7"
+primary,auc,p5_dis_fused,p3_shap_magnitude,"coverage p5_dis_fused=0.37, p3_shap_magnitude=0.35 < 0.7"
+primary,auc,p5_dis_fused,p4_shap_rank,"coverage p5_dis_fused=0.37, p4_shap_rank=0.38 < 0.7"
+primary,auc,p5_dis_fused,p5_stat_only,"coverage p5_dis_fused=0.37, p5_stat_only=0.67 < 0.7"
+primary,auc,p5_dis_fused,p5_wstat_only,"coverage p5_dis_fused=0.37, p5_wstat_only=0.63 < 0.7"
+primary,auc,p5_dis_fused,p5_mag_only,"coverage p5_dis_fused=0.37, p5_mag_only=0.34 < 0.7"
+primary,auc,p7_weighted_ks,p2_drift_only,"coverage p7_weighted_ks=0.26, p2_drift_only=0.67 < 0.7"
+primary,auc,p7_weighted_ks,p3_shap_magnitude,"coverage p7_weighted_ks=0.26, p3_shap_magnitude=0.35 < 0.7"
+primary,auc,p7_weighted_ks,p5_dis_fused,"coverage p7_weighted_ks=0.26, p5_dis_fused=0.37 < 0.7"
+primary,acc@4,p5_dis_fused,p2_drift_only,"coverage p5_dis_fused=0.47, p2_drift_only=0.70 < 0.8"
+primary,acc@4,p5_dis_fused,p3_shap_magnitude,"coverage p5_dis_fused=0.47, p3_shap_magnitude=0.60 < 0.8"
+primary,acc@4,p5_dis_fused,p4_shap_rank,"coverage p5_dis_fused=0.47, p4_shap_rank=0.57 < 0.8"
+primary,acc@4,p5_dis_fused,p5_stat_only,"coverage p5_dis_fused=0.47, p5_stat_only=0.73 < 0.8"
+primary,acc@4,p5_dis_fused,p5_wstat_only,coverage p5_dis_fused=0.47 < 0.8
+primary,acc@4,p5_dis_fused,p5_mag_only,"coverage p5_dis_fused=0.47, p5_mag_only=0.57 < 0.8"
+primary,acc@4,p7_weighted_ks,p2_drift_only,"coverage p7_weighted_ks=0.13, p2_drift_only=0.70 < 0.8"
+primary,acc@4,p7_weighted_ks,p3_shap_magnitude,"coverage p7_weighted_ks=0.13, p3_shap_magnitude=0.60 < 0.8"
+primary,acc@4,p7_weighted_ks,p5_dis_fused,"coverage p7_weighted_ks=0.13, p5_dis_fused=0.47 < 0.8"
+reference,auc,p5_dis_fused,p1_fixed,coverage p5_dis_fused=0.37 < 0.7
+reference,auc,p5_dis_fused,p8_random_budget,coverage p5_dis_fused=0.37 < 0.7
+reference,auc,p5_dis_fused,p6_performance_drop,"coverage p5_dis_fused=0.37, p6_performance_drop=0.68 < 0.7"
+reference,auc,p5_dis_fused,p9_shap_loss,coverage p5_dis_fused=0.37 < 0.7
+reference,auc,p5_dis_fused,p10_adwin,coverage p5_dis_fused=0.37 < 0.7
+reference,auc,p5_dis_fused,p11_ddm,"coverage p5_dis_fused=0.37, p11_ddm=0.65 < 0.7"
+reference,auc,p5_dis_fused,p12_kswin,"coverage p5_dis_fused=0.37, p12_kswin=0.38 < 0.7"
+reference,auc,p5_dis_fused,p13_page_hinkley,coverage p5_dis_fused=0.37 < 0.7
+reference,auc,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.26 < 0.7
+reference,auc,p7_weighted_ks,p8_random_budget,coverage p7_weighted_ks=0.26 < 0.7
+reference,auc,p7_weighted_ks,p6_performance_drop,"coverage p7_weighted_ks=0.26, p6_performance_drop=0.68 < 0.7"
+reference,auc,p7_weighted_ks,p10_adwin,coverage p7_weighted_ks=0.26 < 0.7
+reference,auc,p7_weighted_ks,p11_ddm,"coverage p7_weighted_ks=0.26, p11_ddm=0.65 < 0.7"
+reference,auc,p7_weighted_ks,p13_page_hinkley,coverage p7_weighted_ks=0.26 < 0.7
+reference,acc@4,p5_dis_fused,p1_fixed,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p5_dis_fused,p8_random_budget,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p5_dis_fused,p6_performance_drop,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p5_dis_fused,p9_shap_loss,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p5_dis_fused,p10_adwin,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p5_dis_fused,p11_ddm,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p5_dis_fused,p12_kswin,"coverage p5_dis_fused=0.47, p12_kswin=0.67 < 0.8"
+reference,acc@4,p5_dis_fused,p13_page_hinkley,coverage p5_dis_fused=0.47 < 0.8
+reference,acc@4,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.13 < 0.8
+reference,acc@4,p7_weighted_ks,p8_random_budget,coverage p7_weighted_ks=0.13 < 0.8
+reference,acc@4,p7_weighted_ks,p6_performance_drop,coverage p7_weighted_ks=0.13 < 0.8
+reference,acc@4,p7_weighted_ks,p10_adwin,coverage p7_weighted_ks=0.13 < 0.8
+reference,acc@4,p7_weighted_ks,p11_ddm,coverage p7_weighted_ks=0.13 < 0.8
+reference,acc@4,p7_weighted_ks,p13_page_hinkley,coverage p7_weighted_ks=0.13 < 0.8

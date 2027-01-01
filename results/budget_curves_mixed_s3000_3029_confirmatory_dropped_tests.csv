@@ -1,0 +1,19 @@
+family,metric,ref,vs,reason
+primary,auc,p5_dis_fused,p3_shap_magnitude,coverage p3_shap_magnitude=0.54 < 0.7
+primary,auc,p5_dis_fused,p4_shap_rank,coverage p4_shap_rank=0.42 < 0.7
+primary,auc,p5_dis_fused,p5_mag_only,coverage p5_mag_only=0.52 < 0.7
+primary,auc,p7_weighted_ks,p2_drift_only,coverage p7_weighted_ks=0.55 < 0.7
+primary,auc,p7_weighted_ks,p3_shap_magnitude,"coverage p7_weighted_ks=0.55, p3_shap_magnitude=0.54 < 0.7"
+primary,auc,p7_weighted_ks,p5_dis_fused,coverage p7_weighted_ks=0.55 < 0.7
+primary,acc@4,p5_dis_fused,p4_shap_rank,coverage p4_shap_rank=0.63 < 0.8
+reference,auc,p5_dis_fused,p6_performance_drop,coverage p6_performance_drop=0.68 < 0.7
+reference,auc,p5_dis_fused,p11_ddm,coverage p11_ddm=0.60 < 0.7
+reference,auc,p5_dis_fused,p12_kswin,coverage p12_kswin=0.35 < 0.7
+reference,auc,p5_dis_fused,p13_page_hinkley,coverage p13_page_hinkley=0.69 < 0.7
+reference,auc,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.55 < 0.7
+reference,auc,p7_weighted_ks,p8_random_budget,coverage p7_weighted_ks=0.55 < 0.7
+reference,auc,p7_weighted_ks,p6_performance_drop,"coverage p7_weighted_ks=0.55, p6_performance_drop=0.68 < 0.7"
+reference,auc,p7_weighted_ks,p10_adwin,coverage p7_weighted_ks=0.55 < 0.7
+reference,auc,p7_weighted_ks,p11_ddm,"coverage p7_weighted_ks=0.55, p11_ddm=0.60 < 0.7"
+reference,auc,p7_weighted_ks,p13_page_hinkley,"coverage p7_weighted_ks=0.55, p13_page_hinkley=0.69 < 0.7"
+reference,acc@4,p5_dis_fused,p12_kswin,coverage p12_kswin=0.40 < 0.8

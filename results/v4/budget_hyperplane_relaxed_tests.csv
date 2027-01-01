@@ -1,0 +1,2 @@
+ref,vs,metric,n,diff_mean,ci_95_lo,ci_95_hi,stat,p_val,wins,losses,ties,family,p_holm
+p5_wstat_only,p2_drift_only,auc,30,0.002468003376005416,-0.0009987748429812033,0.006160485792910111,168.0,0.2844624901630102,15,14,1,primary_relaxed,0.2844624901630102

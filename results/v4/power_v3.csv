@@ -1,0 +1,11 @@
+ref,vs,metric,n_observed,diff_mean,paired_diff_sd,mde_alpha05_power80_N30,target_delta,n_needed_for_target,label
+p5_dis_fused,p2_drift_only,auc,30,0.00167,0.01932,0.01022,0.01,32,post-hoc on spent seeds
+p7_weighted_ks,p2_drift_only,auc,30,0.00054,0.02347,0.01242,0.01,46,post-hoc on spent seeds
+p5_wstat_only,p2_drift_only,auc,30,-0.00071,0.01849,0.00978,0.01,29,post-hoc on spent seeds
+p5_dis_fused,p1_fixed,auc,30,0.00518,0.02294,0.01214,0.01,44,post-hoc on spent seeds
+p7_weighted_ks,p1_fixed,auc,30,0.00405,0.02734,0.01447,0.01,61,post-hoc on spent seeds
+p5_dis_fused,p2_drift_only,acc@4,30,0.01156,0.0391,0.02069,0.02,32,post-hoc on spent seeds
+p7_weighted_ks,p2_drift_only,acc@4,30,0.00765,0.03603,0.01907,0.02,28,post-hoc on spent seeds
+p5_wstat_only,p2_drift_only,acc@4,30,0.00274,0.02864,0.01516,0.02,19,post-hoc on spent seeds
+p5_dis_fused,p1_fixed,acc@4,30,0.00124,0.04999,0.02646,0.02,51,post-hoc on spent seeds
+p7_weighted_ks,p1_fixed,acc@4,30,-0.00267,0.0462,0.02445,0.02,44,post-hoc on spent seeds

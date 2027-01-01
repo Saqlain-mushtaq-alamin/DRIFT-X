@@ -1,0 +1,11 @@
+policy,mean_accuracy,std_accuracy,mean_retrains,std_retrains
+p0_never,0.6019,0.058,0.0,0.0
+p1_fixed,0.7199,0.0316,7.0,0.0
+p2_drift_only,0.7337,0.0296,6.5333,1.1958
+p3_shap_magnitude,0.6824,0.0484,1.7,0.7944
+p4_shap_rank,0.6484,0.0601,1.2,0.9248
+p5_dis_fused,0.7108,0.0337,3.0667,1.2015
+p6_performance_drop,0.7357,0.0583,2.6333,0.8087
+p7_weighted_ks,0.7524,0.0189,6.9333,1.2576
+p8_random_budget,0.6787,0.0436,4.6667,1.5162
+p9_shap_loss,0.7562,0.0155,17.5333,3.55

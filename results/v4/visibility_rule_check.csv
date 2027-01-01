@@ -1,0 +1,5 @@
+generator,n_features,window_size,n_streams,seed_range,total_change_points,classified_covariate_visible,observed_visible_share,visible_change_point_list,null_sim_trials,null_mean_ratio,null_std_ratio,share_expected_by_noise
+sea,3,1500,30,7000-7029,85,1,0.0118,"[[7027, 12]]",10000,0.6323,0.1109,0.0024
+agrawal,9,1500,30,7000-7029,85,0,0.0,[],10000,0.6328,0.0628,0.0
+hyperplane,10,1500,30,7000-7029,85,0,0.0,[],10000,0.6328,0.0609,0.0
+rbf,10,1500,30,7000-7029,85,85,1.0,"""All 85 CPs visible""",10000,0.6337,0.0597,0.0
