@@ -1,0 +1,135 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{longtable,booktabs,amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{0.95}
+\setlength{\LTpre}{4pt}
+\setlength{\LTpost}{4pt}
+\raggedbottom
+\title{Supplement to Explanation-Guided Model Retraining Under Concept Drift}
+\author{Md. Al Amin\\Department of Computer Science, Daffodil International University\\\href{mailto:alamin86911@gmail.com}{alamin86911@gmail.com}}
+\date{}
+\begin{document}
+\maketitle
+\section{Analysis history and harmless-only sensitivity}
+The first plan also called for separate gradual and pure-concept regimes. Historical results exist for gradual-only and pure-concept streams. The descriptive Acc@4 means below summarize the coupled-era evaluations and have no confirmatory interpretation.
+
+The October plan proposed that weighted and fused policies would make fewer false retrains than unweighted KS under harmless drift while maintaining performance. A harmless-only stream changes noninformative input features without changing the prediction rule. Table~\ref{tab:harmless} gives the saved descriptive minimum mean false retrains among settings reaching at least 0.8 recall on the coupled mixed streams. The coupled design allows formerly informative features to start drifting after a change point. This flaw can inflate recall and affects the target used to select settings. The table cannot establish the proposed significance or maintained performance. No confirmatory decoupled harmless-only result was found.
+
+\begin{table}[ht]
+\centering
+\caption{Descriptive harmless-only trade-offs at the coupled mixed-stream recall target.}
+\label{tab:harmless}
+\begin{tabular}{lr}
+\toprule
+Policy & Minimum mean false retrains\\
+\midrule
+Unweighted KS & 7.2333\\
+Fused triggering & 4.3667\\
+Weighted statistical ablation & 1.6667\\
+Weighted KS & 0.2667\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first plan used a budget of three to five retrains and an area-based summary. The reported metrics use Acc@4 and the mean at integer budgets one through ten. The generator used two to four change points instead of three to five, and coverage used nearby points instead of bracketing. The coupled streams are a descriptive contrast. Relaxed coverage of 0.6 and 0.5 enabled exploratory comparisons, and dropping ineligible pairs reduced the Holm families. Earlier development and evaluation streams are excluded from the main comparisons.
+
+A segment duplication problem invalidated the initial standard streams. Replacement streams were generated sequentially. ADWIN was omitted from the standard sweep after tuning produced flat retrain counts. Visibility used equal time bins whose boundaries can differ from the evaluation windows. The coupling sensitivity reused streams across levels. Its interval resampled streams, while the original rank correlation used repeated observations. Decoupled equivalence was post hoc. Standard equivalence used 10,000 resamples instead of the planned 5,000. Real-stream slices overlap and change model seeds. Only one replicate per dataset was reproduced. The plans were recorded in project history, with no evidence of public registration.
+
+\begin{table}[ht]
+\centering
+\caption{Descriptive Acc@4 from historical gradual and pure-concept streams.}
+\begin{tabular}{lrr}
+\toprule Policy & Gradual & Pure concept\\ \midrule
+Fixed & 0.8006 & 0.7086\\
+Unweighted KS & 0.8004 & 0.6657\\
+Fused & 0.8000 & 0.6423\\
+Weighted KS & 0.8006 & 0.6298\\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Standard-generator results}
+Each generator used 30 streams, 24 windows of 1,500 observations and two to four change points per stream. Each generator had 85 change points in total. The evaluated policies were the fixed, random, unweighted KS, weighted KS, weighted statistical ablation, fused, Page--Hinkley and oracle policies. ADWIN was omitted from the standard sweep. Table~\ref{tab:standardauc} reports descriptive AUC and budget coverage.
+
+\begin{longtable}{llrr}
+\caption{Descriptive standard-generator AUC and budget coverage.}\label{tab:standardauc}\\
+\toprule Generator & Policy & AUC & Coverage\\ \midrule\endhead
+SEA & Oracle & 0.9656 & 0.3000\\
+SEA & Page--Hinkley & 0.9651 & 0.6133\\
+SEA & Fixed & 0.9557 & 0.9000\\
+SEA & Random & 0.9505 & 0.8700\\
+SEA & Weighted ablation & 0.9491 & 0.5900\\
+SEA & Unweighted KS & 0.9477 & 0.5867\\
+SEA & Weighted KS & 0.9473 & 0.5267\\
+SEA & Fused & 0.9415 & 0.3267\\
+Agrawal & Oracle & 0.9151 & 0.3000\\
+Agrawal & Page--Hinkley & 0.9126 & 0.7067\\
+Agrawal & Fixed & 0.8691 & 0.9000\\
+Agrawal & Random & 0.8527 & 0.8700\\
+Agrawal & Weighted KS & 0.8259 & 0.4567\\
+Agrawal & Weighted ablation & 0.8165 & 0.4000\\
+Agrawal & Unweighted KS & 0.8128 & 0.2433\\
+Agrawal & Fused & 0.8097 & 0.1733\\
+Hyperplane & Oracle & 0.8431 & 0.3000\\
+Hyperplane & Page--Hinkley & 0.8370 & 0.6733\\
+Hyperplane & Fixed & 0.8285 & 0.9000\\
+Hyperplane & Random & 0.8178 & 0.8700\\
+Hyperplane & Weighted ablation & 0.8126 & 0.5900\\
+Hyperplane & Unweighted KS & 0.8102 & 0.5400\\
+Hyperplane & Weighted KS & 0.8097 & 0.3067\\
+Hyperplane & Fused & 0.7973 & 0.2133\\
+RBF & Oracle & 0.8487 & 0.3000\\
+RBF & Weighted ablation & 0.8482 & 0.8433\\
+RBF & Unweighted KS & 0.8474 & 0.7933\\
+RBF & Weighted KS & 0.8473 & 0.6000\\
+RBF & Fused & 0.8445 & 0.5300\\
+RBF & Page--Hinkley & 0.8425 & 0.6533\\
+RBF & Fixed & 0.8009 & 0.9000\\
+RBF & Random & 0.7709 & 0.8700\\
+\bottomrule\end{longtable}
+\section{Software and analysis settings}
+The recorded reproduction environment used NumPy 2.4.2, pandas 2.3.3, SciPy 1.17.1, scikit-learn 1.8.0, XGBoost 3.2.0, SHAP 0.51.0 and River 0.22.0. The standard-run manifest records Python 3.11.9. These records do not establish identical versions for every historical run.
+
+The November plan specified equivalence margins of 0.02 for Acc@4 and 0.01 for AUC. It records the margins without an empirical derivation. Paired 95\% bootstrap intervals used 5,000 resamples. Standard equivalence intervals used 10,000 resamples. The oracle is a change-point-informed policy whose interpolated budget values may not correspond to a measured operating point.
+
+\section{Policy definitions and grids}
+The unweighted statistical ablation thresholds the calibrated mean KS score. The weighted statistical ablation thresholds the calibrated SHAP-weighted KS score $z_w$. The magnitude ablation thresholds standardized attribution magnitude change. These ablations use the fusion framework with one active channel, a warmup and a larger clipping limit. Their decisions need not coincide with the standalone policies. The standalone magnitude and rank policies threshold standardized changes in attribution magnitude and rank, respectively. The fused policy combines weighted KS, magnitude and rank. The weighted KS policy thresholds the weighted distance ratio $r_w$.
+
+The performance policy uses an accuracy drop from its post-training baseline. The loss-attribution policy thresholds changes in SHAP values for prediction loss. ADWIN and DDM monitor errors, KSWIN monitors predicted probabilities, and Page--Hinkley monitors errors. The fixed, random, never and oracle policies use a schedule, a Bernoulli draw, no updates or true change points, respectively.
+
+The fixed intervals were $\{1,\allowbreak 2,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 6,\allowbreak 8,\allowbreak 10,\allowbreak 12,\allowbreak 23\}$ windows.
+Random retraining probabilities were $\{0.02,\allowbreak 0.05,\allowbreak 0.1,\allowbreak 0.15,\allowbreak 0.2,\allowbreak 0.3,\allowbreak 0.4,\allowbreak 0.6,\allowbreak 0.8,\allowbreak 1\}$.
+Unweighted KS and the statistical ablation used 14 geometrically spaced values from 0.5 to 1000, rounded to three decimals. Magnitude used 12 geometrically spaced values from 0.5 to 300, and rank used 14 from 0.1 to 6000, with the same rounding.
+DIS thresholds were
+\[
+\{0.1,0.25,0.5,0.75,1,1.5,2,2.5,3,3.5,4,4.5,4.9,5\}.
+\]
+Weighted KS thresholds were
+\[
+\begin{split}
+\{&0.4,0.5,0.583,0.7,0.848,1,1.236,1.5,1.799,\\
+ &2,2.2,2.62,3,3.816,5.558,8.094,11.787,17.166,25\}.
+\end{split}
+\]
+The weighted statistical ablation used
+\[
+\begin{split}
+\{&0.5,0.7,0.897,1.1,1.35,1.61,1.9,2.2,2.5,2.889,\\
+ &5.184,9.302,16.693,29.954,53.749,96.449,173.071,\\
+ &310.563,557.281,1000\}.
+\end{split}
+\]
+Performance-drop thresholds were $\{0.002,\allowbreak 0.005,\allowbreak 0.01,\allowbreak 0.02,\allowbreak 0.03,\allowbreak 0.045,\allowbreak 0.06,\allowbreak 0.09,\allowbreak 0.12,\allowbreak 0.2,\allowbreak 0.4\}$.
+SHAP-loss thresholds were $\{0.5,\allowbreak 1,\allowbreak 2,\allowbreak 3,\allowbreak 5,\allowbreak 8,\allowbreak 15\}$.
+ADWIN deltas were $\{0.0001,\allowbreak 0.001,\allowbreak 0.002,\allowbreak 0.01,\allowbreak 0.05,\allowbreak 0.1,\allowbreak 0.3,\allowbreak 0.6,\allowbreak 0.9\}$.
+DDM thresholds were $\{1.5,\allowbreak 2,\allowbreak 2.5,\allowbreak 3,\allowbreak 4,\allowbreak 5,\allowbreak 8\}$.
+KSWIN significance settings were $\{10^{-5},\allowbreak 10^{-4},\allowbreak 0.0002,\allowbreak 0.001,\allowbreak 0.005,\allowbreak 0.02,\allowbreak 0.1\}$.
+Page--Hinkley thresholds were $\{1,\allowbreak 2,\allowbreak 5,\allowbreak 10,\allowbreak 15,\allowbreak 25,\allowbreak 40,\allowbreak 100,\allowbreak 300\}$.
+The never and oracle policies have no threshold.
+\section{Comparisons and coverage}
+Differences are first policy minus second. Test intervals are 95\% bootstrap intervals. Dropped comparisons lack an inferential verdict. Equivalence intervals are 90\% intervals with margins of $\pm0.02$ for Acc@4 and $\pm0.01$ for the budget mean. Decoupled equivalence is post hoc. Standard-generator equivalence is exploratory and used 10,000 resamples. The planned count was 5,000. Ineligible rows cannot support equivalence.
+
+Some pairs appear in both confirmatory and exploratory tables because the exploratory analysis used relaxed coverage thresholds. The two entries use the same streams and different eligibility and multiplicity rules. They provide no independent replication. Empty comparison sets are identified explicitly.
+\input{revision_tables/supplement_blocks}
+\end{document}

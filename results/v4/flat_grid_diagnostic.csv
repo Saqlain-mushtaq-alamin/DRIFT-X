@@ -1,0 +1,17 @@
+generator,policy,distinct_retrains,min_retrains,max_retrains,mean_retrains
+sea,p2_drift_only,3,0,2,0.1071
+sea,p5_dis_fused,1,0,0,0.0
+sea,p7_weighted_ks,4,0,3,0.5526
+sea,p5_wstat_only,4,0,3,0.3
+agrawal,p2_drift_only,1,0,0,0.0
+agrawal,p5_dis_fused,1,0,0,0.0
+agrawal,p7_weighted_ks,3,0,2,0.2105
+agrawal,p5_wstat_only,1,0,0,0.0
+hyperplane,p2_drift_only,2,0,1,0.1071
+hyperplane,p5_dis_fused,1,0,0,0.0
+hyperplane,p7_weighted_ks,4,0,3,0.3947
+hyperplane,p5_wstat_only,2,0,1,0.175
+rbf,p2_drift_only,3,0,3,1.3929
+rbf,p5_dis_fused,4,0,3,1.8571
+rbf,p7_weighted_ks,4,0,3,1.5263
+rbf,p5_wstat_only,4,0,3,1.675

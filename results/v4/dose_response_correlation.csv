@@ -1,0 +1,7 @@
+policy,spearman_rho,p_value_unadjusted,ci_95_lo,ci_95_hi,n_eval,label,p_value_holm
+p14_oracle,,,0.0,0.0,52,descriptive,
+p1_fixed,0.0,1.0,0.0,0.0,64,descriptive,1.0
+p2_drift_only,0.0256,0.8528437663447436,-0.16553,0.21701,55,descriptive,1.0
+p5_dis_fused,0.07949,0.5495577762610809,-0.11994,0.27887,59,descriptive,1.0
+p5_wstat_only,0.17733,0.18295229801758056,-0.08911,0.43653,58,descriptive,0.73181
+p7_weighted_ks,0.26051,0.046285959088174594,-0.02884,0.53062,59,descriptive,0.23143

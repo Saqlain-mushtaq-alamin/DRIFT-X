@@ -1,0 +1,41 @@
+\section{Experimental Setup}
+\subsection{Synthetic streams}
+Each synthetic stream contains 24 nominal windows of 1,500 observations and 15 features. The first window initializes the model, leaving 23 evaluation windows. Timestamps were sampled uniformly within each nominal window and used to partition the stream. The resulting window sizes can differ from the nominal size.
+
+For window $t$, $X_i\sim\mathcal N(\mu_t,I)$ and
+\[
+ y_i\sim\mathrm{Bernoulli}(\sigma((X_i-\mu_t)^\top\beta_t)),
+ \quad \sigma(z)=(1+e^{-z})^{-1}.
+\]
+Four informative coefficients have independent magnitudes drawn uniformly from $[0.8,2.0]$ and random signs. The remaining coefficients are zero. We sampled two to four distinct change points from windows 4 through 21. At a change point, informative features and coefficients were redrawn. With probability 0.5, the informative feature means also received shifts drawn uniformly from $[-1.5,1.5]$. Background mean increments were independent $\mathcal N(0,0.15^2)$ draws.
+
+The decoupled design selects informative features from indices 0--5 and applies background shifts to indices 6--14. The coupled design selects informative features from all features and shifts currently noninformative features. Figure~\ref{fig:generator} illustrates the distinction. A separate sensitivity design scales background shifts on noninformative features in the concept pool by $c\in\{0,0.25,0.5,1\}$. The same seeds are used across levels.
+
+More precisely, the background increment on an eligible feature is $\epsilon_{tj}\sim\mathcal N(0,0.15^2)$ and the mean accumulates these increments over windows. In the sensitivity design, noninformative features in the concept pool receive an additional increment $c\eta_{tj}$ with $\eta_{tj}\sim\mathcal N(0,0.15^2)$. The separate draw sequence preserves the underlying concept sequence across coupling levels. At $c=0$, the additional increment vanishes. The coupled design draws informative features from the full feature set and differs from the sensitivity design even at $c=1$.
+
+The main decoupled comparison used seeds 4000--4029. The coupled contrast used seeds 3000--3029 and is descriptive. The coupling sensitivity used seeds 6000--6019. The standard generators used seeds 7000--7029 for each generator. Table~\ref{tab:design} summarizes the designs.
+
+\input{revision_tables/design}
+
+\subsection{Standard generators and real streams}
+SEA used four classification variants with zero added noise \cite{sea2001}. Agrawal used ten classification functions with no perturbation or class balancing \cite{agrawal1993}. Hyperplane used ten features, two drift features, zero continuous change magnitude, noise 0.05 and $\sigma=0.1$ \cite{hyperplane2001}. Random RBF used ten features, two classes and 50 centroids. Each segment advanced its generator sequentially. At a change point, a new concept or generator seed was selected \cite{river2021}.
+
+A standard change point was classified as covariate-visible when the mean feature-wise ratio $D_j/[1.358\sqrt{(n_1+n_2)/(n_1n_2)}]$ across adjacent windows was at least one. This operational criterion measures input visibility. Change-point recall allowed a tolerance of two windows.
+
+Weather and ELEC2 were evaluated descriptively \cite{weather2011,harries1999,openml151}. Weather used 20 equal time intervals with a minimum of 800 observations per interval. ELEC2 used monthly intervals with a minimum of 1,000 observations. Five overlapping slices used offsets of 0, 150, 300, 450 and 600 observations for Weather and 0, 450, 900, 1350 and 1800 for ELEC2. Model seeds were 42 through 46. Original download records are missing. Public data matched the local columns, row counts and values, and replicate 0 was reproduced for each dataset. Overlap and changing seeds prevent independent-sample inference.
+
+\subsection{Model and policy settings}
+The XGBoost classifier used 200 trees, maximum depth 6 and learning rate 0.1 \cite{xgboost2016}. A 15\% training holdout was used without early stopping. Numerical processing used NumPy, pandas, SciPy and scikit-learn \cite{numpy2020,pandas2010,scipy2020,pedregosa2011}. Stream detectors and generators used River \cite{river2021}. The recorded reproduction environment used NumPy 2.4.2, pandas 2.3.3, SciPy 1.17.1, scikit-learn 1.8.0, XGBoost 3.2.0, SHAP 0.51.0 and River 0.22.0. Versions for all historical runs were not recorded.
+
+Table~\ref{tab:policies} gives the trigger definitions. The weighted KS ablation differs from P7 by thresholding $z_w$ in place of $r_w$. The threshold grids are given in the supplement. Fixed schedules and random retraining were swept over intervals and probabilities, respectively. The main comparisons use paired streams and the same budget interpolation.
+
+\input{revision_tables/policies}
+
+For P1, the interval grid was $1,2,3,4,5,6,8,10,12,23$ windows. P8 used retraining probabilities $0.02,0.05,0.1,0.15,0.2,0.3,0.4,0.6,0.8,1$. P2 used 14 geometrically spaced thresholds from 0.5 to 1,000. P3 used 12 from 0.5 to 300, and P4 used 14 from 0.1 to 6,000. The geometric grids were rounded to three decimals.
+
+P5 used DIS thresholds $0.1,0.25,0.5,0.75,1,1.5,2,2.5,3,3.5,4,4.5,4.9,5$. P7 used 19 thresholds from 0.4 to 25, with denser spacing at the lower end. The weighted statistical ablation used 20 thresholds from 0.5 to 1,000. The full grids for these policies and the label-using detectors are listed in the supplement.
+
+ADWIN varied its confidence parameter, DDM varied its drift threshold, and Page--Hinkley varied its cumulative threshold. KSWIN varied its significance setting and used a window of 200 predictions with a comparison sample of 30. Each policy was evaluated on the same generated stream within a seed. Retraining probabilities and thresholds were matched to the budget after evaluation, so the interpolated accuracy need not correspond to a single operating setting.
+
+\subsection{Analysis plan}
+\input{sections/analysis_plan}

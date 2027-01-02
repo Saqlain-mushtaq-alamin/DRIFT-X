@@ -1,0 +1,6 @@
+variant,mean_accuracy,std_accuracy,mean_retrains,std_retrains
+full_dis,0.7108,0.0337,3.0667,1.2015
+mag_only,0.6851,0.0522,1.9667,0.9279
+rank_only,0.6492,0.0647,1.4333,1.1943
+stat_mag,0.7114,0.035,3.1,1.0939
+stat_only,0.7594,0.014,16.8,1.606

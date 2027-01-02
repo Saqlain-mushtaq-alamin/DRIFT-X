@@ -1,0 +1,11 @@
+family,metric,ref,vs,reason
+primary,auc,p7_weighted_ks,p2_drift_only,"coverage p7_weighted_ks=0.31, p2_drift_only=0.54 < 0.7"
+primary,auc,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.31 < 0.7
+primary,auc,p5_wstat_only,p2_drift_only,"coverage p5_wstat_only=0.59, p2_drift_only=0.54 < 0.7"
+primary,auc,p5_dis_fused,p2_drift_only,"coverage p5_dis_fused=0.21, p2_drift_only=0.54 < 0.7"
+primary,auc,p5_dis_fused,p1_fixed,coverage p5_dis_fused=0.21 < 0.7
+primary,acc@4,p7_weighted_ks,p2_drift_only,"coverage p7_weighted_ks=0.17, p2_drift_only=0.63 < 0.8"
+primary,acc@4,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.17 < 0.8
+primary,acc@4,p5_wstat_only,p2_drift_only,"coverage p5_wstat_only=0.57, p2_drift_only=0.63 < 0.8"
+primary,acc@4,p5_dis_fused,p2_drift_only,"coverage p5_dis_fused=0.17, p2_drift_only=0.63 < 0.8"
+primary,acc@4,p5_dis_fused,p1_fixed,coverage p5_dis_fused=0.17 < 0.8

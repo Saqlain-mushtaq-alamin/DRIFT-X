@@ -1,0 +1,11 @@
+ref,vs,metric,n_observed,diff_mean,ci_90_lo,ci_90_hi,margin_lo,margin_hi,verdict,label
+p5_dis_fused,p2_drift_only,auc,30,0.00167,-0.0042,0.00722,-0.01,0.01,equivalence supported,post-hoc on spent seeds
+p7_weighted_ks,p2_drift_only,auc,30,0.00054,-0.00651,0.00757,-0.01,0.01,equivalence supported,post-hoc on spent seeds
+p5_wstat_only,p2_drift_only,auc,30,-0.00071,-0.00634,0.0046,-0.01,0.01,equivalence supported,post-hoc on spent seeds
+p5_dis_fused,p1_fixed,auc,30,0.00518,-0.00154,0.01215,-0.01,0.01,not supported,post-hoc on spent seeds
+p7_weighted_ks,p1_fixed,auc,30,0.00405,-0.00401,0.01237,-0.01,0.01,not supported,post-hoc on spent seeds
+p5_dis_fused,p2_drift_only,acc@4,30,0.01156,5e-05,0.02311,-0.02,0.02,not supported,post-hoc on spent seeds
+p7_weighted_ks,p2_drift_only,acc@4,30,0.00765,-0.00271,0.01846,-0.02,0.02,equivalence supported,post-hoc on spent seeds
+p5_wstat_only,p2_drift_only,acc@4,30,0.00274,-0.00577,0.01106,-0.02,0.02,equivalence supported,post-hoc on spent seeds
+p5_dis_fused,p1_fixed,acc@4,30,0.00124,-0.01289,0.01587,-0.02,0.02,equivalence supported,post-hoc on spent seeds
+p7_weighted_ks,p1_fixed,acc@4,30,-0.00267,-0.01607,0.01087,-0.02,0.02,equivalence supported,post-hoc on spent seeds

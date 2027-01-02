@@ -1,0 +1,84 @@
+\section{Methods}
+\subsection{Prequential evaluation}
+A stream is partitioned into windows $W_t$ of $n_t$ observations. The model is trained on $W_0$. At each subsequent window, the current model predicts before any update. A policy may then request retraining on the labeled current window. If $\tau(t)$ denotes the most recent training window, accuracy is
+\[
+ A_t=\frac{1}{n_t}\sum_{i\in W_t}\mathbb{1}\{f_{\tau(t)}(x_i)=y_i\}.
+\]
+The cost $K$ is the number of retraining events after initialization. Label-free policies use no current labels to trigger an update. All updates use labels. Figure~\ref{fig:protocol} and Algorithm~\ref{alg:prequential} show the evaluation order.
+
+\begin{algorithm}[H]
+\caption{Prequential evaluation}
+\label{alg:prequential}
+\begin{algorithmic}[1]
+\State Train on $W_0$ and set the reference to $W_0$
+\For{$t=1,\ldots,T$}
+  \State Predict and score $W_t$ with the current model
+  \State Evaluate the policy against its reference
+  \If{the policy requests retraining}
+    \State Train on labeled $W_t$ and update the reference
+  \EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig1_protocol.pdf}
+\caption{Test-then-train loop. Each window is scored before any model update. The dashed arrow applies only to triggers that use labels.}
+\label{fig:protocol}
+\end{figure}
+
+\subsection{Statistical and explanation signals}
+For feature $j$, the KS distance between the current and last training windows is $D_j=\sup_x|F_j^t(x)-F_j^{\rm ref}(x)|$ \cite{massey1951}. With $\alpha=0.05$, the scaled distance is
+\[
+ d_*=\sqrt{-\tfrac12\log(\alpha/2)}
+ \sqrt{\frac{n_{\rm ref}+n_t}{n_{\rm ref}n_t}},\qquad
+ r_j=\frac{D_j}{d_*+10^{-10}}.
+\]
+Features with fewer than ten observations in either window are excluded. P2 uses the calibrated score
+\[
+ \begin{aligned}
+ z_{\rm KS}=\max\left(0,\frac{\bar r-0.64}
+ {\max(0.1917/\sqrt{p},0.02)}\right),\\
+ \bar r=p^{-1}\sum_j r_j .
+ \end{aligned}
+\]
+Here $p$ is the number of eligible features. The calibration uses an independence approximation across features.
+
+SHAP importance is the mean absolute attribution over at most 500 observations \cite{lundberg2017,treeshap2020}. Normalized reference importances $w_j$ yield $r_w=\sum_j w_jr_j$. P7 thresholds this ratio. The weighted statistical ablation uses
+\[
+ \begin{aligned}
+ z_w=\max\left(0,\frac{r_w-0.64}
+ {\max(0.1917/\sqrt{n_{\rm eff}},0.02)}\right),\\
+ n_{\rm eff}=\frac{1}{\sum_j w_j^2}.
+ \end{aligned}
+\]
+Weights are normalized over eligible features. Unusable weights yield the unweighted score.
+
+Let $w^t$ and $w^{\rm ref}$ denote normalized attribution profiles. Magnitude change is $M_t=\frac12\sum_j|w_j^t-w_j^{\rm ref}|$. Rank change is $R_t=1-\rho_{\rm Spearman}$ \cite{scipy2020}. The rank comparison uses the five highest-importance reference features when more are available. Undefined correlations are set to one. Noise means and standard deviations are estimated from 25 random half splits of the current attributions. Each signal $Q$ is standardized as $\max(0,(Q-\mu_Q)/\max(\sigma_Q,\epsilon_Q))$, with floors $10^{-6}$ for magnitude and $10^{-4}$ for rank.
+
+P5 combines the weighted statistical, magnitude, and rank scores. After clipping each score to $[0,5]$, the Drift Impact Score is
+\[
+ \begin{aligned}
+ \mathrm{DIS}=(0.4s_w+0.4s_M+0.2s_R)\min(1,m/2),
+ \\
+ m=\sum_{k\in\{w,M,R\}}\mathbb{1}\{s_k\geq2\}.
+ \end{aligned}
+\]
+P5 triggers when DIS exceeds its threshold. The first evaluation window is a warmup. P2 and P7 trigger when their respective scores meet their thresholds. Table~\ref{tab:policies} defines the policies and their access to labels. KSWIN monitors predicted positive-class probabilities, using hard predictions when probabilities are unavailable \cite{kswin2020,river2021}. Page--Hinkley monitors prediction errors \cite{page1954,hinkley1971}.
+
+The reference for the feature-based comparisons is the most recent training window. Retraining changes both the predictor and the reference profile. The statistical and explanation signals can therefore change when a policy updates, even if the underlying stream distribution stays fixed. ADWIN, DDM and Page--Hinkley receive the errors of individual predictions within each window. A detected change requests an update at the window boundary.
+
+\subsection{Matched retraining budgets}
+For each stream and policy, we average accuracies at operating points with equal retrain counts. Never-retrain and always-retrain outcomes anchor $K=0$ and $K=T$. Linear interpolation gives $\hat A(B)$ at integer budgets $B=1,\ldots,10$. The budget mean, denoted AUC, is $10^{-1}\sum_{B=1}^{10}\hat A(B)$. Acc@4 denotes $\hat A(4)$.
+
+Near@4 coverage is the fraction of streams with a measured point within one retrain of four. Budget coverage is the fraction of budgets from one to ten with a measured point within one retrain. We require coverage of at least 0.8 and 0.7 for Acc@4 and the budget mean, respectively. Exploratory comparisons use 0.6 and 0.5. A dropped comparison has no test verdict.
+
+Paired differences were assessed with two-sided Wilcoxon signed-rank tests and Holm adjustment within metric and comparison family \cite{wilcoxon1945,holm1979,demsar2006}. The 95\% intervals use 5,000 percentile bootstrap resamples of streams \cite{efron1979}. These intervals are unadjusted, while the reported $p$ values are Holm adjusted. Post hoc equivalence used two one-sided tests (TOST) through the 90\% interval criterion, with margins of 0.02 for Acc@4 and 0.01 for the AUC \cite{schuirmann1987}. The margins were specified in the \href{https://github.com/Saqlain-mushtaq-alamin/DRIFT-X/blob/4bdf4bc3709dadfb2d075f3f0b82c75c1af475c5/HYPOTHESIS_v4.md}{November plan}. No empirical justification for their values was recorded there. Equivalence is restricted to the specified margins and eligible comparisons. The oracle retrains at true change points. Its interpolated budget values can lie between measured operating points and need not represent an attainable oracle schedule.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig2_feature_pools.pdf}
+\caption{Feature roles before and after a change point (example feature sets). In the coupled design, formerly informative features start drifting. In the decoupled design, they do not.}
+\label{fig:generator}
+\end{figure}

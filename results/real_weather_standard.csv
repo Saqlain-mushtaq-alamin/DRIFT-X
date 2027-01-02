@@ -1,0 +1,7 @@
+dataset,policy,param_key,param_val,retrains,acc,n_eval,data_source,frozen_hash,git_commit,git_dirty
+weather,p0_never,unused,0.0,0,0.7525360497007713,19,real,28d0339c240d,be07733f68fe,False
+weather,p1_fixed,fixed_schedule_interval,3.0,6,0.7673775291796218,19,real,28d0339c240d,be07733f68fe,False
+weather,p2_drift_only,unused,0.0,7,0.7673775291796218,19,real,28d0339c240d,be07733f68fe,False
+weather,p5_dis_fused,unused,0.0,18,0.7696381366454228,19,real,28d0339c240d,be07733f68fe,False
+weather,p7_weighted_ks,unused,0.0,19,0.770623529643336,19,real,28d0339c240d,be07733f68fe,False
+weather,p5_wstat_only,dis_threshold,1.0,18,0.7696381366454228,19,real,28d0339c240d,be07733f68fe,False

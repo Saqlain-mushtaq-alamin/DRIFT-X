@@ -1,0 +1,63 @@
+\documentclass[border=2pt]{standalone}
+\usepackage{mathptmx,amsmath,tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric,shapes.misc,positioning,calc}
+
+% Colour-blind-friendly, and still legible in greyscale
+\definecolor{main}{HTML}{1F4E79}
+\definecolor{mainfill}{HTML}{EAF1F8}
+\definecolor{data}{HTML}{9A5B00}
+\definecolor{datafill}{HTML}{FFF1D6}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  >={Stealth[length=1.7mm,width=1.3mm]},
+  flow/.style={->,draw=black!75,line width=0.6pt,rounded corners=2pt},
+  lbl/.style={draw=data,line width=0.6pt,rounded corners=2pt},
+  box/.style={draw=main,fill=mainfill,line width=0.7pt,rounded corners=2pt,
+              align=center,text width=47mm,minimum height=10mm,inner sep=2.5pt},
+  term/.style={draw=main,line width=0.7pt,rounded rectangle,align=center,
+               minimum width=36mm,minimum height=6.5mm},
+  dec/.style={draw=main,fill=white,line width=0.7pt,diamond,aspect=2.6,inner sep=0.5pt},
+  num/.style={circle,fill=main,text=white,font=\scriptsize\bfseries,
+              inner sep=0pt,minimum size=4.2mm},
+  yn/.style={font=\scriptsize\itshape,inner sep=1.5pt}]
+
+% Main column
+\node[term] (in) {New window $W_t$};
+\node[box,below=4.5mm of in]  (ev)  {\textbf{Predict and score}\\Current model; record accuracy $A_t$};
+\node[box,below=4.5mm of ev]  (sig) {\textbf{Compute trigger signal}\\Schedule, inputs, SHAP, or errors};
+\node[dec,below=4.5mm of sig] (d)   {Retrain?};
+\node[box,below=5.5mm of d]   (rt)  {\textbf{Retrain on labeled $W_t$}\\$W_t$ becomes the reference};
+\node[term,below=6.5mm of rt] (nx)  {Next window: $t \leftarrow t+1$};
+
+% Step numbers
+\node[num] at (ev.north west)  {1};
+\node[num] at (sig.north west) {2};
+\node[num] at (rt.north west)  {3};
+
+% Control flow
+\draw[flow] (in) -- (ev);
+\draw[flow] (ev) -- (sig);
+\draw[flow] (sig) -- (d);
+\draw[flow] (d) -- node[yn,right]{yes} (rt);
+\draw[flow] (rt) -- (nx);
+% "no" branch rejoins the main path; loop runs outside it, so nothing crosses
+\coordinate (merge) at ($(rt.south)!0.5!(nx.north)$);
+\coordinate (rail)  at ($(rt.east)+(3.5mm,0)$);
+\draw[flow] (d.east) -- node[yn,above,pos=0.3]{no} (d.east -| rail) |- (merge);
+\fill[black!75] (merge) circle (0.7pt);
+\draw[flow] (nx.east) -- ($(nx.east -| rt.east)+(7mm,0)$) |- (in.east);
+
+% Labels: a single bus on the left
+\node[lbl,fill=datafill,align=center,minimum height=10mm,inner xsep=3pt,
+      anchor=east] (lab) at ($(sig.west)+(-12mm,0)$) {Labels\\of $W_t$};
+\coordinate (bus) at ($(sig.west)+(-7mm,0)$);
+\draw[lbl] (lab.east) -- (bus);
+\draw[lbl,->] (bus) |- (ev.west);
+\draw[lbl,->] (bus) |- (rt.west);
+\draw[lbl,->,dashed] (bus) -- (sig.west);
+\fill[data] (bus) circle (1pt);
+
+\end{tikzpicture}
+\end{document}

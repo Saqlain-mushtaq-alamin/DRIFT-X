@@ -1,0 +1,22 @@
+family,metric,ref,vs,reason
+primary,auc,p5_dis_fused,p2_drift_only,coverage p2_drift_only=0.68 < 0.7
+primary,auc,p5_dis_fused,p3_shap_magnitude,coverage p3_shap_magnitude=0.46 < 0.7
+primary,auc,p5_dis_fused,p4_shap_rank,coverage p4_shap_rank=0.43 < 0.7
+primary,auc,p5_dis_fused,p5_mag_only,coverage p5_mag_only=0.45 < 0.7
+primary,auc,p7_weighted_ks,p2_drift_only,coverage p2_drift_only=0.68 < 0.7
+primary,auc,p7_weighted_ks,p3_shap_magnitude,coverage p3_shap_magnitude=0.46 < 0.7
+primary,auc,p5_wstat_only,p2_drift_only,coverage p2_drift_only=0.68 < 0.7
+primary,acc@4,p5_dis_fused,p2_drift_only,coverage p2_drift_only=0.73 < 0.8
+primary,acc@4,p5_dis_fused,p3_shap_magnitude,coverage p3_shap_magnitude=0.73 < 0.8
+primary,acc@4,p5_dis_fused,p4_shap_rank,coverage p4_shap_rank=0.37 < 0.8
+primary,acc@4,p5_dis_fused,p5_wstat_only,coverage p5_wstat_only=0.77 < 0.8
+primary,acc@4,p5_dis_fused,p5_mag_only,coverage p5_mag_only=0.73 < 0.8
+primary,acc@4,p7_weighted_ks,p2_drift_only,coverage p2_drift_only=0.73 < 0.8
+primary,acc@4,p7_weighted_ks,p3_shap_magnitude,coverage p3_shap_magnitude=0.73 < 0.8
+primary,acc@4,p5_wstat_only,p2_drift_only,"coverage p5_wstat_only=0.77, p2_drift_only=0.73 < 0.8"
+reference,auc,p5_dis_fused,p6_performance_drop,coverage p6_performance_drop=0.68 < 0.7
+reference,auc,p5_dis_fused,p11_ddm,coverage p11_ddm=0.61 < 0.7
+reference,auc,p5_dis_fused,p12_kswin,coverage p12_kswin=0.35 < 0.7
+reference,auc,p7_weighted_ks,p6_performance_drop,coverage p6_performance_drop=0.68 < 0.7
+reference,auc,p7_weighted_ks,p11_ddm,coverage p11_ddm=0.61 < 0.7
+reference,acc@4,p5_dis_fused,p12_kswin,coverage p12_kswin=0.50 < 0.8

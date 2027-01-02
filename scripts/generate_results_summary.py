@@ -344,7 +344,8 @@ def build_summary() -> str:
     content.append(
         "1. **No Detectable Difference (Not Statistical Parity):**\n"
         "   - A non-significant hypothesis test indicates the absence of a detectable difference, not proof of equivalence or parity.\n"
-        "   - On decoupled streams, the 95% bootstrap CI for P5 vs P2 acc@4 is `[-0.0015, +0.0258]` (Holm p = 0.673), which still allows an advantage of up to 2.6 percentage points. On AUC, the CI is `[-0.0054, +0.0083]` (Holm p = 1.000).\n"
+        "   - On decoupled streams, in exploratory relaxed-coverage analysis (coverage >= 0.60), the 95% bootstrap CI for P5 vs P2 acc@4 is `[-0.0015, +0.0258]` (Holm p = 0.673), which still allows an advantage of up to 2.6 percentage points. On AUC (coverage >= 0.50), the CI is `[-0.0054, +0.0083]` (Holm p = 1.000).\n"
+        "   - Under the pre-specified confirmatory coverage threshold (>= 0.80 for Near@4, >= 0.70 for AUC), all primary comparisons against P2 were dropped due to P2 operating-point coverage limitations (15 primary tests dropped; see dropped tests file).\n"
         "   - For P7 vs P2, acc@4 CI is `[-0.0048, +0.0207]` and AUC CI is `[-0.0078, +0.0089]`. For wstat vs P2, acc@4 CI is `[-0.0075, +0.0126]` and AUC CI is `[-0.0074, +0.0054]`.\n"
         "   - *Rigorous phrasing:* 'There is no detectable difference between importance-weighted/fused policies and unweighted KS; however, the data cannot rule out true differences up to about ±0.01 on AUC and ±0.02 on acc@4.'\n\n"
         "2. **Fixed Schedule Comparison:**\n"
@@ -363,9 +364,9 @@ def build_summary() -> str:
         "   - Comparisons must not conflate significant and non-significant results across metrics.\n"
         "   - **At acc@4 on decoupled streams:** Page-Hinkley (P13) significantly outperforms P7 by **+0.0352** (Holm p = 0.001) and P5 by **+0.0313** (Holm p = 0.006). ADWIN (P10) does **not** achieve significance at acc@4 (+0.0257 vs P7, Holm p = 0.145; +0.0218 vs P5, Holm p = 0.217). Performance-Drop (P6) is borderline (+0.0210 vs P7, Holm p = 0.148; +0.0171 vs P5, Holm p = 0.330).\n"
         "   - **On Curve AUC on decoupled streams:** Both Page-Hinkley (+0.0259 vs P7, Holm p < 0.001; +0.0247 vs P5, Holm p = 0.001) and ADWIN (+0.0230 vs P7, Holm p = 0.009; +0.0219 vs P5, Holm p = 0.009) achieve statistically significant gains.\n\n"
-        "6. **Pre-Registration Timeline & Number of Stream Looks:**\n"
-        "   - Development was conducted across four stream sets: Seeds 1000–1029 (exploratory round 1), Seeds 2000–2029 (exploratory round 2), Seeds 3000–3029 (initial confirmatory evaluation before artifact detection), and Seeds 4000–4029 (confirmatory evaluation on decoupled streams).\n"
-        "   - `HYPOTHESIS_v3.md` was drafted after analyzing the 3000–3029 results and identifying the generator artifact. The primary test list was updated accordingly, and `HYPOTHESIS_v3.md` was committed to git (commit `53861c3`) *before* executing the decoupled confirmatory sweep on seeds 4000–4029.\n\n"
+        "6. **Pre-Specification Timeline & Look History:**\n"
+        "   - Development was conducted across seven documented seed tiers: Seeds 1–10 (initial tuning/smoke), Seeds 1000–1029 (exploratory round 1), Seeds 2000–2029 (exploratory round 2), Seeds 3000–3029 (initial confirmatory evaluation before artifact detection), Seeds 4000–4029 (confirmatory evaluation on decoupled streams), Seeds 5000–5029 (v4 confirmatory standard generators under Amendment A1), and Seeds 6000–6019 (v4 confirmatory dose-response coupling sweep).\n"
+        "   - Analysis plans were pre-specified and committed to git (`HYPOTHESIS_v3.md` commit `53861c3`, `HYPOTHESIS_v4.md` commit `4bdf4bc`) *before* executing the respective confirmatory sweeps.\n\n"
         "7. **Single-Run Benchmark Designation:**\n"
         "   - The single-run evaluations on Fraud, Intrusion, and ELEC2 represent exploratory/descriptive benchmarks without replicate variance and are presented as descriptive context in appendices rather than confirmatory hypothesis tests.\n\n"
     )

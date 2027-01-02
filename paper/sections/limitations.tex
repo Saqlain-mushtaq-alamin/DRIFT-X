@@ -1,0 +1,6 @@
+\section{Limitations}
+Much of the evaluation uses synthetic data, whose drift structure may differ from deployment streams. Thresholds were matched to budgets after the runs, and retraining used the current window rather than a longer history. The evaluation uses one tree-boosting model family and immediate labels for retraining. Costs count model updates and omit differences in training time and explanation computation. Interpolation can bridge gaps between measured operating points. The coverage criteria limit which comparisons can be interpreted, particularly for standard generators.
+
+The standard-generator visibility criterion measures changes in marginal inputs. It does not identify every change in the conditional outcome distribution. The standard equivalence analysis was exploratory and used 10,000 resamples, compared with 5,000 planned. The dose-response observations repeat streams across levels.
+
+Weather and ELEC2 slices overlap and use different model seeds. Only replicate 0 was reproduced for each dataset. Public data match the local data, but the original download records are missing. The ranges describe sensitivity to the evaluated slices and do not support independent-sample inference.

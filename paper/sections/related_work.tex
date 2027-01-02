@@ -1,0 +1,6 @@
+\section{Related Work}
+Concept drift adaptation combines detection, learning, and decisions about when to update a model \cite{gama2014}. Prequential evaluation scores predictions before incorporating the corresponding observations into training \cite{gamaeval2013}. Rabanser et al. distinguish detecting a distribution shift from assessing its effect on a predictor \cite{rabanser2019}.
+
+SHAP assigns additive feature attributions to predictions \cite{lundberg2017}. Tree-based methods make these attributions available for tree ensembles \cite{treeshap2020}. Lee et al. used explanations for drift detection without labels \cite{lee2023}. Pawlicki et al. examined whether SHAP distributions distinguish concept drift from scale drift in network data \cite{pawlicki2026}. We evaluate attribution-informed triggers by the accuracy they attain at common retraining budgets.
+
+Cost-sensitive adaptation weighs the benefits of updating against its cost \cite{zliobaite2015}. Mahadevan and Mathioudakis study retraining decisions using data, models, and predictive queries \cite{mahadevan2024}. Regol et al. consider retraining under uncertainty about future performance \cite{regol2025}. Our budget measure counts retrains and does not assign a monetary cost to them.
