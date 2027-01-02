@@ -31,4 +31,4 @@ The manuscript and supplement are in `paper/main.pdf` and `paper/supplement.pdf`
 
 ## Release
 
-The proposed manuscript release tag is `paper-v1.0.0`, pending approval and publication. No release has been created as part of this review.
+The manuscript release is archived at [`paper-v1.0.0`](https://github.com/Saqlain-mushtaq-alamin/DRIFT-X/tree/paper-v1.0.0).
