@@ -1,0 +1,27 @@
+\begin{table*}[t]
+\centering
+\caption{Retraining policies. Label access refers to the trigger. All retraining uses labels.}
+\label{tab:policies}
+\footnotesize
+\begin{tabular}{lll}
+\toprule
+Policy & Trigger & Labels \\
+\midrule
+P0 Never & Never retrain after initialization & No \\
+P1 Fixed & Retrain at a fixed window interval & No \\
+P2 KS & Threshold calibrated mean feature KS distance & No \\
+P3 Magnitude & Threshold standardized SHAP magnitude change & No \\
+P4 Rank & Threshold standardized SHAP rank change & No \\
+P5 DIS & Threshold fused weighted KS and SHAP scores & No \\
+P6 Performance & Threshold accuracy loss from the post-training baseline & Yes \\
+P7 Weighted KS & Threshold SHAP-weighted KS distance & No \\
+P8 Random & Retrain with a fixed probability per window & No \\
+P9 SHAP loss & Threshold standardized change in loss attributions & Yes \\
+P10 ADWIN & Detect a change in the error rate \cite{adwin2007} & Yes \\
+P11 DDM & Detect a change in the error rate \cite{ddm2004} & Yes \\
+P12 KSWIN & Detect a shift in predicted probabilities \cite{kswin2020} & No \\
+P13 Page--Hinkley & Detect a cumulative change in errors \cite{page1954} & Yes \\
+P14 Oracle & Retrain at known change points & True points \\
+\bottomrule
+\end{tabular}
+\end{table*}

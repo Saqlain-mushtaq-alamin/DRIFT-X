@@ -1,0 +1,47 @@
+family,metric,ref,vs,reason
+primary,auc,p5_dis_fused,p2_drift_only,"coverage p5_dis_fused=0.23, p2_drift_only=0.50 < 0.7"
+primary,auc,p5_dis_fused,p3_shap_magnitude,"coverage p5_dis_fused=0.23, p3_shap_magnitude=0.27 < 0.7"
+primary,auc,p5_dis_fused,p4_shap_rank,"coverage p5_dis_fused=0.23, p4_shap_rank=0.29 < 0.7"
+primary,auc,p5_dis_fused,p5_stat_only,"coverage p5_dis_fused=0.23, p5_stat_only=0.50 < 0.7"
+primary,auc,p5_dis_fused,p5_wstat_only,"coverage p5_dis_fused=0.23, p5_wstat_only=0.56 < 0.7"
+primary,auc,p5_dis_fused,p5_mag_only,"coverage p5_dis_fused=0.23, p5_mag_only=0.26 < 0.7"
+primary,auc,p7_weighted_ks,p2_drift_only,"coverage p7_weighted_ks=0.12, p2_drift_only=0.50 < 0.7"
+primary,auc,p7_weighted_ks,p3_shap_magnitude,"coverage p7_weighted_ks=0.12, p3_shap_magnitude=0.27 < 0.7"
+primary,auc,p7_weighted_ks,p5_dis_fused,"coverage p7_weighted_ks=0.12, p5_dis_fused=0.23 < 0.7"
+primary,acc@4,p5_dis_fused,p2_drift_only,"coverage p5_dis_fused=0.20, p2_drift_only=0.57 < 0.8"
+primary,acc@4,p5_dis_fused,p3_shap_magnitude,"coverage p5_dis_fused=0.20, p3_shap_magnitude=0.27 < 0.8"
+primary,acc@4,p5_dis_fused,p4_shap_rank,"coverage p5_dis_fused=0.20, p4_shap_rank=0.30 < 0.8"
+primary,acc@4,p5_dis_fused,p5_stat_only,"coverage p5_dis_fused=0.20, p5_stat_only=0.53 < 0.8"
+primary,acc@4,p5_dis_fused,p5_wstat_only,"coverage p5_dis_fused=0.20, p5_wstat_only=0.67 < 0.8"
+primary,acc@4,p5_dis_fused,p5_mag_only,"coverage p5_dis_fused=0.20, p5_mag_only=0.23 < 0.8"
+primary,acc@4,p7_weighted_ks,p2_drift_only,"coverage p7_weighted_ks=0.03, p2_drift_only=0.57 < 0.8"
+primary,acc@4,p7_weighted_ks,p3_shap_magnitude,"coverage p7_weighted_ks=0.03, p3_shap_magnitude=0.27 < 0.8"
+primary,acc@4,p7_weighted_ks,p5_dis_fused,"coverage p7_weighted_ks=0.03, p5_dis_fused=0.20 < 0.8"
+reference,auc,p5_dis_fused,p1_fixed,coverage p5_dis_fused=0.23 < 0.7
+reference,auc,p5_dis_fused,p8_random_budget,coverage p5_dis_fused=0.23 < 0.7
+reference,auc,p5_dis_fused,p6_performance_drop,"coverage p5_dis_fused=0.23, p6_performance_drop=0.69 < 0.7"
+reference,auc,p5_dis_fused,p9_shap_loss,"coverage p5_dis_fused=0.23, p9_shap_loss=0.66 < 0.7"
+reference,auc,p5_dis_fused,p10_adwin,coverage p5_dis_fused=0.23 < 0.7
+reference,auc,p5_dis_fused,p11_ddm,"coverage p5_dis_fused=0.23, p11_ddm=0.57 < 0.7"
+reference,auc,p5_dis_fused,p12_kswin,"coverage p5_dis_fused=0.23, p12_kswin=0.36 < 0.7"
+reference,auc,p5_dis_fused,p13_page_hinkley,coverage p5_dis_fused=0.23 < 0.7
+reference,auc,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.12 < 0.7
+reference,auc,p7_weighted_ks,p8_random_budget,coverage p7_weighted_ks=0.12 < 0.7
+reference,auc,p7_weighted_ks,p6_performance_drop,"coverage p7_weighted_ks=0.12, p6_performance_drop=0.69 < 0.7"
+reference,auc,p7_weighted_ks,p10_adwin,coverage p7_weighted_ks=0.12 < 0.7
+reference,auc,p7_weighted_ks,p11_ddm,"coverage p7_weighted_ks=0.12, p11_ddm=0.57 < 0.7"
+reference,auc,p7_weighted_ks,p13_page_hinkley,coverage p7_weighted_ks=0.12 < 0.7
+reference,acc@4,p5_dis_fused,p1_fixed,coverage p5_dis_fused=0.20 < 0.8
+reference,acc@4,p5_dis_fused,p8_random_budget,coverage p5_dis_fused=0.20 < 0.8
+reference,acc@4,p5_dis_fused,p6_performance_drop,coverage p5_dis_fused=0.20 < 0.8
+reference,acc@4,p5_dis_fused,p9_shap_loss,"coverage p5_dis_fused=0.20, p9_shap_loss=0.67 < 0.8"
+reference,acc@4,p5_dis_fused,p10_adwin,coverage p5_dis_fused=0.20 < 0.8
+reference,acc@4,p5_dis_fused,p11_ddm,"coverage p5_dis_fused=0.20, p11_ddm=0.77 < 0.8"
+reference,acc@4,p5_dis_fused,p12_kswin,"coverage p5_dis_fused=0.20, p12_kswin=0.43 < 0.8"
+reference,acc@4,p5_dis_fused,p13_page_hinkley,coverage p5_dis_fused=0.20 < 0.8
+reference,acc@4,p7_weighted_ks,p1_fixed,coverage p7_weighted_ks=0.03 < 0.8
+reference,acc@4,p7_weighted_ks,p8_random_budget,coverage p7_weighted_ks=0.03 < 0.8
+reference,acc@4,p7_weighted_ks,p6_performance_drop,coverage p7_weighted_ks=0.03 < 0.8
+reference,acc@4,p7_weighted_ks,p10_adwin,coverage p7_weighted_ks=0.03 < 0.8
+reference,acc@4,p7_weighted_ks,p11_ddm,"coverage p7_weighted_ks=0.03, p11_ddm=0.77 < 0.8"
+reference,acc@4,p7_weighted_ks,p13_page_hinkley,coverage p7_weighted_ks=0.03 < 0.8

@@ -1,0 +1,11 @@
+policy,false_positive_retrains,total_eval_windows,false_positive_rate,mean_accuracy_null,expected_retrains_ideal,null_type,note
+p0_never,0,475,0.0,0.6676,0,correlated,never_retrains
+p1_fixed,150,475,0.3158,0.6679,0,correlated,by_design
+p2_drift_only,0,475,0.0,0.6676,0,correlated,
+p3_shap_magnitude,0,475,0.0,0.6676,0,correlated,
+p4_shap_rank,8,475,0.0168,0.667,0,correlated,
+p5_dis_fused,0,475,0.0,0.6676,0,correlated,
+p6_performance_drop,1,475,0.0021,0.6679,0,correlated,
+p7_weighted_ks,0,475,0.0,0.6676,0,correlated,
+p8_random_budget,105,475,0.2211,0.6682,0,correlated,by_design
+p9_shap_loss,37,475,0.0779,0.6684,0,correlated,

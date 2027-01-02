@@ -1,0 +1,11 @@
+policy,mean_cp1_detection_delay,mean_cp2_detection_delay,mean_mean_detection_delay,mean_missed_changepoints,mean_warmup_trigger_retrains,mean_adaptive_false_trigger_retrains,mean_adaptive_false_trigger_rate,mean_total_retrains
+p0_never,,,,2.0,0.0,0.0,0.0,0.0
+p1_fixed,1.0,2.0,1.5,0.0,0.0,2.0,0.4,4.0
+p2_drift_only,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+p3_shap_magnitude,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+p4_shap_rank,2.667,0.0,1.333,0.333,0.333,0.667,0.133,2.333
+p5_dis_fused,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+p6_performance_drop,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+p7_weighted_ks,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0
+p8_random_budget,0.0,1.0,0.5,0.0,0.0,0.0,0.0,4.0
+p9_shap_loss,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.0

@@ -1,0 +1,45 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\renewcommand{\encodingdefault}{T1}
+\usepackage{amsmath,amssymb,graphicx,booktabs,multirow,algorithm,algpseudocode}
+\usepackage{siunitx,cite,hyperref,cleveref,placeins}
+\hypersetup{hidelinks}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\dbltopfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\graphicspath{{revision_figures/}}
+\title{Explanation-Guided Model Retraining Under Concept Drift: A Matched-Budget Evaluation}
+\author{Md.~Al~Amin\thanks{Md. Al Amin is with the Department of Computer Science, Daffodil International University. E-mail: \href{mailto:alamin86911@gmail.com}{alamin86911@gmail.com}.}}
+\markboth{Explanation-Guided Model Retraining}{Explanation-Guided Model Retraining}
+\begin{document}
+\maketitle
+\begin{abstract}
+\input{sections/abstract}
+\end{abstract}
+\begin{IEEEkeywords}
+Concept drift, model retraining, dataset shift, SHAP, prequential evaluation.
+\end{IEEEkeywords}
+\input{sections/introduction}
+\input{sections/related_work}
+\input{sections/methods}
+\input{sections/experimental_setup}
+\input{sections/results}
+\input{sections/discussion}
+\input{sections/limitations}
+\input{sections/conclusion}
+\section*{Statements}
+\textbf{Author Contributions.} Md. Al Amin: conceptualization, methodology, software, experiments, analysis, visualization and writing.
+
+\textbf{Funding.} This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+
+\textbf{Competing Interests.} The author declares no competing interests.
+
+\textbf{Code Availability.} The public repository is linked at \url{https://github.com/Saqlain-mushtaq-alamin/DRIFT-X}. The planned release tag is \texttt{paper-v1.0.0}, pending publication.
+
+\textbf{Data Availability.} The synthetic streams were generated using the study code and random seeds described in the manuscript. The Weather data are from \url{https://github.com/scikit-multiflow/streaming-datasets}, and the Electricity (ELEC2) data are from \url{https://www.openml.org/d/151}. The experimental result files are intended for the same planned release tag, \texttt{paper-v1.0.0}. They are available from the author on reasonable request before publication.
+
+\section*{Acknowledgment}
+The author used OpenAI Codex (GPT-6-based) to help check the code and results, draft and edit the manuscript, and write scripts for tables and figures. Anthropic's Claude (Claude Sonnet 5.6) was used for writing instructions, feedback on drafts, suggested abstract text and the designs of Figures 1 and 2. The author reviewed and verified all AI-assisted content and takes full responsibility for the manuscript.
+\FloatBarrier
+\input{references}
+\end{document}

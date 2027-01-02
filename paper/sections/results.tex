@@ -1,0 +1,66 @@
+\section{Results}
+\subsection{Matched-budget accuracy}
+Figure~\ref{fig:accuracy} shows descriptive accuracy curves for the decoupled streams. Table~\ref{tab:main} gives accuracy and measured coverage. The AUC averages interpolated accuracy over budgets one through ten. Coverage varies across policies, so the curves alone do not establish inferential comparisons.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_decoupled_accuracy.pdf}
+\caption{Descriptive decoupled accuracy by retraining budget. Shading gives pointwise 95\% bootstrap intervals.}
+\label{fig:accuracy}
+\end{figure*}
+\input{revision_tables/main}
+
+In confirmatory comparisons, P5 exceeded random retraining on Acc@4 by 0.0329 (95\% CI [0.0159, 0.0506], Holm $p=0.0205$). P7 exceeded random retraining by 0.0290 (95\% CI [0.0094, 0.0490]), with Holm $p=0.1668$. The latter comparison did not reach significance after adjustment. On the AUC, P5 and P7 exceeded random retraining by 0.0249 and 0.0238, respectively, with Holm $p=0.0095$ for each.
+
+Against the fixed schedule, the confirmatory Acc@4 differences were 0.0012 for P5 and $-0.0027$ for P7, with Holm $p=1.0000$ for both. Neither policy showed a significant advantage over the fixed schedule on either metric. Exploratory comparisons with unweighted KS gave Acc@4 differences of 0.0116 for P5 and 0.0077 for P7, with Holm $p=0.6725$ and $1.0000$. Strict comparisons with unweighted KS were dropped for insufficient coverage. P2 near@4 coverage was 0.7333 and budget coverage was 0.6767. The exploratory intervals include zero.
+
+In confirmatory comparisons, label-using Page--Hinkley exceeded both policies on both metrics. Its Acc@4 gains over P5 and P7 were 0.0313 and 0.0352, with Holm $p=0.0061$ and $0.0013$. ADWIN exceeded P5 and P7 on the AUC by 0.0219 and 0.0230, with Holm $p=0.0094$ and $0.0095$. Its Acc@4 comparisons did not reach significance after Holm adjustment. DDM showed no significant Acc@4 difference from either policy (Holm $p=1.0000$ for both). Its AUC comparisons were dropped for insufficient coverage. Table~\ref{tab:paired_confirmatory} and Figure~\ref{fig:effects} show the paired effects.
+
+\input{revision_tables/paired_confirmatory}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_paired_effects.pdf}
+\caption{Paired Acc@4 differences with 95\% intervals. Fixed, random, ADWIN, DDM and Page--Hinkley comparisons are confirmatory. Unweighted KS comparisons are exploratory after relaxing coverage. Squares denote exploratory comparisons.}
+\label{fig:effects}
+\end{figure*}
+
+\subsection{Equivalence to a fixed schedule}
+Post hoc TOST supported equivalence to P1 within the Acc@4 margin of $\pm0.02$ for P5 and P7. The 90\% intervals were $[-0.01289,0.01587]$ and $[-0.01607,0.01087]$, respectively. For the AUC, the intervals were $[-0.00154,0.01215]$ and $[-0.00401,0.01237]$. Neither lies within the $\pm0.01$ margin. AUC equivalence was unsupported. These post hoc findings apply to the specified margins and comparisons.
+
+\subsection{Generator design and change-point recall}
+An invisible change point is a change in the prediction rule for which the generator did not inject a coincident abrupt shift in informative features. Background drift can still change inputs. Recall is the fraction of such points followed by a retrain within two windows. The chance level is the mean recall from 1,000 random schedules with the same retrain count, evaluated against all change points. It is a reference for the plotted invisible recall and is not restricted to invisible points.
+
+P7 invisible-change-point recall was 0.9318 in the coupled design and 0.4517 in the decoupled design. The respective chance levels were approximately 0.431 and 0.434. Figure~\ref{fig:recall} shows this descriptive contrast. Different seeds and feature pools confound the comparison.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig5_recall_contrast.pdf}
+\caption{Descriptive P7 invisible-change-point recall and chance levels. The designs differ in seeds and feature pools.}
+\label{fig:recall}
+\end{figure}
+
+Figure~\ref{fig:dosefig} shows the descriptive coupling sensitivity. At $c=0,0.25,0.5,1$, P7 invisible recall was 0.3846, 0.5357, 0.6667 and 0.6979, with 13, 14, 16 and 16 nonmissing observations. The descriptive Spearman rank-correlation test gave $\rho=0.26051$, $n=59$, Holm $p=0.23143$ and a stream-bootstrap 95\% CI $[-0.02884,0.53062]$. The rank correlation used repeated observations across levels. The interval includes zero.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{fig6_dose_response.pdf}
+\caption{Descriptive coupling sensitivity for P7. Counts denote nonmissing observations at each level. The observations are repeated across levels.}
+\label{fig:dosefig}
+\end{figure}
+
+\subsection{Standard generators and real streams}
+Table~\ref{tab:standard} gives descriptive standard-generator accuracy and coverage. Each generator used 30 streams of 24 windows of 1,500 observations, with two to four change points per stream and 85 in total. For fixed, unweighted KS, fused and weighted KS respectively, the AUC values were SEA 0.9557, 0.9477, 0.9415, 0.9473; Agrawal 0.8691, 0.8128, 0.8097, 0.8259; Hyperplane 0.8285, 0.8102, 0.7973, 0.8097; RBF 0.8009, 0.8474, 0.8445, 0.8473. The supplement gives AUC and coverage for all eight policies. RBF had 85/85 covariate-visible change points, compared with 1/85 for SEA and 0/85 for both Agrawal and Hyperplane. On SEA, Agrawal and Hyperplane, the fixed schedule scored higher than fused explanation and weighted KS triggering at Acc@4 and on the AUC. These comparisons are descriptive because strict coverage was insufficient.
+
+\input{revision_tables/standard}
+
+On RBF, unweighted KS matched or slightly exceeded fused and weighted KS descriptively. Acc@4 was 0.8690 for unweighted KS, 0.8655 for fused triggering and 0.8688 for weighted KS. The corresponding AUC values were 0.8474, 0.8445 and 0.8473. The gain over the fixed schedule is therefore not specific to explanations. On SEA, weighted KS had an exploratory AUC difference of $-0.00836$ versus the fixed schedule (95\% CI $[-0.01292,-0.00416]$, Holm $p=0.0034$, $n=30$).
+
+On RBF, the fixed schedule scored lower. In exploratory comparisons, fused and weighted KS triggering exceeded it at Acc@4 by 0.0576 (95\% CI [0.0423, 0.0736]) and 0.0609 (95\% CI [0.0463, 0.0765]), respectively. Both Holm-adjusted $p$ values were below 0.0001. Their AUC differences were 0.0436 and 0.0465, also with Holm $p<0.0001$. The relaxed coverage rule enabled these comparisons.
+
+Only the RBF weighted statistical ablation versus P2 met strict coverage for the confirmatory comparisons. Its Acc@4 difference was 0.0004 (95\% CI $[-0.00004,0.0008]$, Holm $p=0.1020$), and its AUC difference was 0.0007 (95\% CI $[-0.0019,0.0034]$, Holm $p=0.3252$). Strict comparisons for the other generators were dropped. Full comparisons and coverage are in the supplement. Exploratory standard-generator TOST used 10,000 resamples instead of the planned 5,000.
+
+
+Table~\ref{tab:real} shows descriptive sensitivity across overlapping Weather and ELEC2 slices. For each policy, the range spans the five slices and the coverage column averages their near-budget coverage. For example, fused Acc@4 ranged from 0.6464 to 0.7469 on ELEC2 and from 0.7568 to 0.7712 on Weather. These ranges do not support significance tests or policy rankings. Only replicate 0 was reproduced for each dataset.
+\input{revision_tables/real}
+
+

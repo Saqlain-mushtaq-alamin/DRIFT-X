@@ -1,0 +1,15 @@
+\section{Introduction}
+A predictor can lose accuracy as the relationship between inputs and outcomes changes. Retraining can restore performance, but frequent updates consume resources. Stream evaluation must preserve the order of prediction and observation \cite{gama2014,gamaeval2013}.
+
+Explanations have been used to detect drift, but it is less clear whether they lead to better retraining decisions than simpler triggers at the same number of retrains.
+
+Feature attributions offer a way to weight changes in inputs by their importance to a model. Their usefulness for retraining depends on whether they distinguish harmful changes from changes that leave the prediction rule intact. Dataset shift can occur without a corresponding loss of accuracy \cite{rabanser2019}.
+
+We evaluate explanation-guided triggers at matched retraining budgets. We compare them with unweighted KS, fixed schedules, random retraining and label-using detectors. We also examine how generator design affects apparent change-point recall and how results vary across real-stream windows.
+
+The contributions are
+\begin{itemize}
+\item A matched-budget comparison of fused and weighted explanation triggers with statistical and scheduling baselines.
+\item An analysis of how feature-pool design and covariate visibility affect the interpretation of change-point recall.
+\item A comparison across standard generators and descriptive sensitivity checks on Weather and ELEC2, with coverage limits made explicit.
+\end{itemize}

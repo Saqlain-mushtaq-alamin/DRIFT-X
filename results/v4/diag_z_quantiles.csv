@@ -1,0 +1,7 @@
+condition,metric,q0 (min),q50 (median),q90,q99,q100 (max)
+null,z_stat,0.0,0.0,1.1925,2.4643,2.5704
+null,z_mag,0.0,0.0,0.3668,1.2163,1.672
+null,z_rank,0.0,0.0,0.0,1.4112,1000.0
+mixed_decoupled,z_stat,3.8457,42.2632,126.1649,133.2537,133.7692
+mixed_decoupled,z_mag,0.0,0.9779,8.9993,14.5426,14.8111
+mixed_decoupled,z_rank,0.0,0.0,1.7436,1000.0,2000.0

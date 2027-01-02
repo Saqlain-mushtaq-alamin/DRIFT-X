@@ -1,0 +1,381 @@
+\subsection*{Confirmatory decoupled comparisons}
+\begin{longtable}{llllrrr}
+\caption{Confirmatory decoupled comparisons.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Holm $p$ \\
+\midrule\endhead
+P5 DIS & Weighted KS ablation & AUC & 30 & 0.0024 & [-0.0033, 0.0078] & 0.6569 \\
+P7 Weighted KS & P5 DIS & AUC & 30 & -0.0011 & [-0.0072, 0.0054] & 0.6569 \\
+P7 Weighted KS & P5 DIS & Acc@4 & 30 & -0.0039 & [-0.0140, 0.0056] & 0.9838 \\
+P7 Weighted KS & P13 Page-Hinkley & AUC & 30 & -0.0259 & [-0.0367, -0.0149] & $<0.0001$ \\
+P5 DIS & P13 Page-Hinkley & AUC & 30 & -0.0247 & [-0.0348, -0.0143] & 0.0010 \\
+P5 DIS & P10 ADWIN & AUC & 30 & -0.0219 & [-0.0333, -0.0100] & 0.0094 \\
+P5 DIS & P8 Random & AUC & 30 & 0.0249 & [0.0125, 0.0375] & 0.0095 \\
+P7 Weighted KS & P10 ADWIN & AUC & 30 & -0.0230 & [-0.0355, -0.0102] & 0.0095 \\
+P7 Weighted KS & P8 Random & AUC & 30 & 0.0238 & [0.0110, 0.0369] & 0.0095 \\
+P5 DIS & P1 Fixed & AUC & 30 & 0.0052 & [-0.0027, 0.0133] & 0.9552 \\
+P5 DIS & P9 SHAP loss & AUC & 30 & -0.0045 & [-0.0126, 0.0033] & 0.9552 \\
+P7 Weighted KS & P1 Fixed & AUC & 30 & 0.0041 & [-0.0056, 0.0136] & 0.9552 \\
+P7 Weighted KS & P13 Page-Hinkley & Acc@4 & 30 & -0.0352 & [-0.0518, -0.0199] & 0.0013 \\
+P5 DIS & P13 Page-Hinkley & Acc@4 & 30 & -0.0313 & [-0.0464, -0.0162] & 0.0061 \\
+P5 DIS & P8 Random & Acc@4 & 30 & 0.0329 & [0.0159, 0.0506] & 0.0205 \\
+P7 Weighted KS & P10 ADWIN & Acc@4 & 30 & -0.0257 & [-0.0476, -0.0023] & 0.1454 \\
+P7 Weighted KS & P6 Performance & Acc@4 & 30 & -0.0210 & [-0.0368, -0.0052] & 0.1479 \\
+P7 Weighted KS & P8 Random & Acc@4 & 30 & 0.0290 & [0.0094, 0.0490] & 0.1668 \\
+P5 DIS & P10 ADWIN & Acc@4 & 30 & -0.0218 & [-0.0421, 0.0007] & 0.2169 \\
+P5 DIS & P6 Performance & Acc@4 & 30 & -0.0171 & [-0.0334, -0.0004] & 0.3295 \\
+P7 Weighted KS & P11 DDM & Acc@4 & 30 & 0.0003 & [-0.0268, 0.0290] & 1.0000 \\
+P5 DIS & P11 DDM & Acc@4 & 30 & 0.0042 & [-0.0225, 0.0323] & 1.0000 \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & -0.0027 & [-0.0190, 0.0135] & 1.0000 \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & 0.0012 & [-0.0158, 0.0187] & 1.0000 \\
+P5 DIS & P9 SHAP loss & Acc@4 & 30 & -0.0039 & [-0.0188, 0.0095] & 1.0000 \\
+\bottomrule
+\end{longtable}
+
+\paragraph{Exploratory decoupled comparisons at strict coverage.} No eligible comparisons.
+
+\subsection*{Exploratory decoupled comparisons}
+\begin{longtable}{llllrrr}
+\caption{Exploratory decoupled comparisons.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Holm $p$ \\
+\midrule\endhead
+P5 DIS & Weighted KS ablation & AUC & 30 & 0.0024 & [-0.0033, 0.0078] & 1.0000 \\
+P5 DIS & P2 KS & AUC & 30 & 0.0017 & [-0.0054, 0.0083] & 1.0000 \\
+P7 Weighted KS & P5 DIS & AUC & 30 & -0.0011 & [-0.0072, 0.0054] & 1.0000 \\
+P7 Weighted KS & P2 KS & AUC & 30 & 0.0005 & [-0.0078, 0.0089] & 1.0000 \\
+Weighted KS ablation & P2 KS & AUC & 30 & -0.0007 & [-0.0074, 0.0054] & 1.0000 \\
+P5 DIS & P2 KS & Acc@4 & 30 & 0.0116 & [-0.0015, 0.0258] & 0.6725 \\
+P5 DIS & Weighted KS ablation & Acc@4 & 30 & 0.0088 & [-0.0003, 0.0197] & 1.0000 \\
+P5 DIS & Magnitude ablation & Acc@4 & 30 & 0.0111 & [-0.0010, 0.0250] & 1.0000 \\
+P5 DIS & P3 Magnitude & Acc@4 & 30 & 0.0105 & [-0.0016, 0.0246] & 1.0000 \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & 0.0077 & [-0.0048, 0.0207] & 1.0000 \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.0027 & [-0.0075, 0.0126] & 1.0000 \\
+P7 Weighted KS & P3 Magnitude & Acc@4 & 30 & 0.0066 & [-0.0072, 0.0207] & 1.0000 \\
+P7 Weighted KS & P5 DIS & Acc@4 & 30 & -0.0039 & [-0.0140, 0.0056] & 1.0000 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Dropped decoupled comparisons}
+\begin{longtable}{llll}
+\caption{Dropped decoupled comparisons.}\\
+\toprule First & Second & Metric & Reason \\ \midrule\endhead
+P5 DIS & P2 KS & AUC & Coverage \\
+P5 DIS & P3 Magnitude & AUC & Coverage \\
+P5 DIS & P4 Rank & AUC & Coverage \\
+P5 DIS & Magnitude ablation & AUC & Coverage \\
+P7 Weighted KS & P2 KS & AUC & Coverage \\
+P7 Weighted KS & P3 Magnitude & AUC & Coverage \\
+Weighted KS ablation & P2 KS & AUC & Coverage \\
+P5 DIS & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P3 Magnitude & Acc@4 & Coverage \\
+P5 DIS & P4 Rank & Acc@4 & Coverage \\
+P5 DIS & Weighted KS ablation & Acc@4 & Coverage \\
+P5 DIS & Magnitude ablation & Acc@4 & Coverage \\
+P7 Weighted KS & P2 KS & Acc@4 & Coverage \\
+P7 Weighted KS & P3 Magnitude & Acc@4 & Coverage \\
+Weighted KS ablation & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P6 Performance & AUC & Coverage \\
+P5 DIS & P11 DDM & AUC & Coverage \\
+P5 DIS & P12 KSWIN & AUC & Coverage \\
+P7 Weighted KS & P6 Performance & AUC & Coverage \\
+P7 Weighted KS & P11 DDM & AUC & Coverage \\
+P5 DIS & P12 KSWIN & Acc@4 & Coverage \\
+\bottomrule\end{longtable}
+
+\paragraph{Confirmatory SEA comparisons.} No eligible comparisons.
+
+\subsection*{Exploratory SEA comparisons}
+\begin{longtable}{llllrrr}
+\caption{Exploratory SEA comparisons.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Holm $p$ \\
+\midrule\endhead
+P7 Weighted KS & P1 Fixed & AUC & 30 & -0.0084 & [-0.0129, -0.0042] & 0.0034 \\
+P7 Weighted KS & P2 KS & AUC & 30 & -0.0003 & [-0.0042, 0.0036] & 1.0000 \\
+Weighted KS ablation & P2 KS & AUC & 30 & 0.0014 & [-0.0024, 0.0058] & 1.0000 \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.0024 & [-0.0026, 0.0083] & 0.7303 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Dropped SEA comparisons}
+\begin{longtable}{llll}
+\caption{Dropped SEA comparisons.}\\
+\toprule First & Second & Metric & Reason \\ \midrule\endhead
+P7 Weighted KS & P2 KS & AUC & Coverage \\
+P7 Weighted KS & P1 Fixed & AUC & Coverage \\
+Weighted KS ablation & P2 KS & AUC & Coverage \\
+P5 DIS & P2 KS & AUC & Coverage \\
+P5 DIS & P1 Fixed & AUC & Coverage \\
+P7 Weighted KS & P2 KS & Acc@4 & Coverage \\
+P7 Weighted KS & P1 Fixed & Acc@4 & Coverage \\
+Weighted KS ablation & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P1 Fixed & Acc@4 & Coverage \\
+\bottomrule\end{longtable}
+
+\paragraph{Confirmatory Agrawal comparisons.} No eligible comparisons.
+
+\paragraph{Exploratory Agrawal comparisons.} No eligible comparisons.
+
+\subsection*{Dropped Agrawal comparisons}
+\begin{longtable}{llll}
+\caption{Dropped Agrawal comparisons.}\\
+\toprule First & Second & Metric & Reason \\ \midrule\endhead
+P7 Weighted KS & P2 KS & AUC & Coverage \\
+P7 Weighted KS & P1 Fixed & AUC & Coverage \\
+Weighted KS ablation & P2 KS & AUC & Coverage \\
+P5 DIS & P2 KS & AUC & Coverage \\
+P5 DIS & P1 Fixed & AUC & Coverage \\
+P7 Weighted KS & P2 KS & Acc@4 & Coverage \\
+P7 Weighted KS & P1 Fixed & Acc@4 & Coverage \\
+Weighted KS ablation & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P1 Fixed & Acc@4 & Coverage \\
+\bottomrule\end{longtable}
+
+\paragraph{Confirmatory Hyperplane comparisons.} No eligible comparisons.
+
+\subsection*{Exploratory Hyperplane comparisons}
+\begin{longtable}{llllrrr}
+\caption{Exploratory Hyperplane comparisons.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Holm $p$ \\
+\midrule\endhead
+Weighted KS ablation & P2 KS & AUC & 30 & 0.0025 & [-0.0010, 0.0062] & 0.2845 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Dropped Hyperplane comparisons}
+\begin{longtable}{llll}
+\caption{Dropped Hyperplane comparisons.}\\
+\toprule First & Second & Metric & Reason \\ \midrule\endhead
+P7 Weighted KS & P2 KS & AUC & Coverage \\
+P7 Weighted KS & P1 Fixed & AUC & Coverage \\
+Weighted KS ablation & P2 KS & AUC & Coverage \\
+P5 DIS & P2 KS & AUC & Coverage \\
+P5 DIS & P1 Fixed & AUC & Coverage \\
+P7 Weighted KS & P2 KS & Acc@4 & Coverage \\
+P7 Weighted KS & P1 Fixed & Acc@4 & Coverage \\
+Weighted KS ablation & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P1 Fixed & Acc@4 & Coverage \\
+\bottomrule\end{longtable}
+
+\subsection*{Confirmatory RBF comparisons}
+\begin{longtable}{llllrrr}
+\caption{Confirmatory RBF comparisons.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Holm $p$ \\
+\midrule\endhead
+Weighted KS ablation & P2 KS & AUC & 30 & 0.0007 & [-0.0019, 0.0034] & 0.3252 \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.0004 & [-0.000044, 0.0008] & 0.1020 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Exploratory RBF comparisons}
+\begin{longtable}{llllrrr}
+\caption{Exploratory RBF comparisons.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Holm $p$ \\
+\midrule\endhead
+P7 Weighted KS & P1 Fixed & AUC & 30 & 0.0465 & [0.0401, 0.0525] & $<0.0001$ \\
+P5 DIS & P1 Fixed & AUC & 30 & 0.0436 & [0.0373, 0.0498] & $<0.0001$ \\
+P5 DIS & P2 KS & AUC & 30 & -0.0030 & [-0.0063, 0.0003] & 0.2638 \\
+Weighted KS ablation & P2 KS & AUC & 30 & 0.0007 & [-0.0019, 0.0034] & 0.6504 \\
+P7 Weighted KS & P2 KS & AUC & 30 & -0.0001 & [-0.0030, 0.0027] & 0.8236 \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & 0.0609 & [0.0463, 0.0765] & $<0.0001$ \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & 0.0576 & [0.0423, 0.0736] & $<0.0001$ \\
+P5 DIS & P2 KS & Acc@4 & 30 & -0.0035 & [-0.0071, -0.0009] & 0.0574 \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.0004 & [-0.000044, 0.0008] & 0.2041 \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & -0.0002 & [-0.0012, 0.0005] & 0.5676 \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Dropped RBF comparisons}
+\begin{longtable}{llll}
+\caption{Dropped RBF comparisons.}\\
+\toprule First & Second & Metric & Reason \\ \midrule\endhead
+P7 Weighted KS & P2 KS & AUC & Coverage \\
+P7 Weighted KS & P1 Fixed & AUC & Coverage \\
+P5 DIS & P2 KS & AUC & Coverage \\
+P5 DIS & P1 Fixed & AUC & Coverage \\
+P7 Weighted KS & P2 KS & Acc@4 & Coverage \\
+P7 Weighted KS & P1 Fixed & Acc@4 & Coverage \\
+P5 DIS & P2 KS & Acc@4 & Coverage \\
+P5 DIS & P1 Fixed & Acc@4 & Coverage \\
+\bottomrule\end{longtable}
+
+\subsection*{Post hoc decoupled equivalence}
+\begin{longtable}{llllrrr}
+\caption{Post hoc decoupled equivalence.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Verdict \\
+\midrule\endhead
+P5 DIS & P2 KS & AUC & 30 & 0.00167 & [-0.00420, 0.00722] & Within margin \\
+P7 Weighted KS & P2 KS & AUC & 30 & 0.00054 & [-0.00651, 0.00757] & Within margin \\
+Weighted KS ablation & P2 KS & AUC & 30 & -0.00071 & [-0.00634, 0.00460] & Within margin \\
+P5 DIS & P1 Fixed & AUC & 30 & 0.00518 & [-0.00154, 0.01215] & Criterion unmet \\
+P7 Weighted KS & P1 Fixed & AUC & 30 & 0.00405 & [-0.00401, 0.01237] & Criterion unmet \\
+P5 DIS & P2 KS & Acc@4 & 30 & 0.01156 & [0.00005, 0.02311] & Criterion unmet \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & 0.00765 & [-0.00271, 0.01846] & Within margin \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.00274 & [-0.00577, 0.01106] & Within margin \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & 0.00124 & [-0.01289, 0.01587] & Within margin \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & -0.00267 & [-0.01607, 0.01087] & Within margin \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Exploratory SEA equivalence}
+\begin{longtable}{llllrrr}
+\caption{Exploratory SEA equivalence.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Verdict \\
+\midrule\endhead
+P7 Weighted KS & P2 KS & AUC & 30 & -0.00034 & [-0.00364, 0.00289] & Ineligible \\
+Weighted KS ablation & P2 KS & AUC & 30 & 0.00139 & [-0.00190, 0.00502] & Ineligible \\
+P5 DIS & P2 KS & AUC & 30 & -0.00618 & [-0.01172, -0.00098] & Ineligible \\
+P7 Weighted KS & P1 Fixed & AUC & 30 & -0.00836 & [-0.01222, -0.00475] & Ineligible \\
+P5 DIS & P1 Fixed & AUC & 30 & -0.01421 & [-0.01947, -0.00916] & Ineligible \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & -0.00163 & [-0.00621, 0.00282] & Ineligible \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.00244 & [-0.00201, 0.00717] & Ineligible \\
+P5 DIS & P2 KS & Acc@4 & 30 & -0.00603 & [-0.01250, -0.00008] & Ineligible \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & -0.01383 & [-0.02070, -0.00721] & Ineligible \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & -0.01823 & [-0.02536, -0.01130] & Ineligible \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Exploratory Agrawal equivalence}
+\begin{longtable}{llllrrr}
+\caption{Exploratory Agrawal equivalence.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Verdict \\
+\midrule\endhead
+P7 Weighted KS & P2 KS & AUC & 30 & 0.01303 & [-0.00072, 0.02717] & Ineligible \\
+Weighted KS ablation & P2 KS & AUC & 30 & 0.00369 & [-0.00742, 0.01520] & Ineligible \\
+P5 DIS & P2 KS & AUC & 30 & -0.00312 & [-0.02183, 0.01775] & Ineligible \\
+P7 Weighted KS & P1 Fixed & AUC & 30 & -0.04320 & [-0.05626, -0.03096] & Ineligible \\
+P5 DIS & P1 Fixed & AUC & 30 & -0.05935 & [-0.07989, -0.04024] & Ineligible \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & 0.00445 & [-0.01066, 0.01937] & Ineligible \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.00692 & [-0.00655, 0.02084] & Ineligible \\
+P5 DIS & P2 KS & Acc@4 & 30 & -0.00600 & [-0.02733, 0.01763] & Ineligible \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & -0.06836 & [-0.09137, -0.04640] & Ineligible \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & -0.07881 & [-0.10703, -0.05206] & Ineligible \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Exploratory Hyperplane equivalence}
+\begin{longtable}{llllrrr}
+\caption{Exploratory Hyperplane equivalence.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Verdict \\
+\midrule\endhead
+P7 Weighted KS & P2 KS & AUC & 30 & -0.00042 & [-0.00523, 0.00387] & Ineligible \\
+Weighted KS ablation & P2 KS & AUC & 30 & 0.00247 & [-0.00051, 0.00550] & Ineligible \\
+P5 DIS & P2 KS & AUC & 30 & -0.01292 & [-0.01943, -0.00666] & Ineligible \\
+P7 Weighted KS & P1 Fixed & AUC & 30 & -0.01874 & [-0.02367, -0.01420] & Ineligible \\
+P5 DIS & P1 Fixed & AUC & 30 & -0.03124 & [-0.03829, -0.02449] & Ineligible \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & -0.00000 & [-0.00603, 0.00574] & Ineligible \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.00697 & [0.00274, 0.01115] & Ineligible \\
+P5 DIS & P2 KS & Acc@4 & 30 & -0.01230 & [-0.02014, -0.00470] & Ineligible \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & -0.02386 & [-0.03223, -0.01605] & Ineligible \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & -0.03616 & [-0.04562, -0.02708] & Ineligible \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Exploratory RBF equivalence}
+\begin{longtable}{llllrrr}
+\caption{Exploratory RBF equivalence.}\\
+\toprule
+First & Second & Metric & $n$ & Difference & Interval & Verdict \\
+\midrule\endhead
+P7 Weighted KS & P2 KS & AUC & 30 & -0.00010 & [-0.00246, 0.00226] & Ineligible \\
+Weighted KS ablation & P2 KS & AUC & 30 & 0.00073 & [-0.00146, 0.00291] & Within margin \\
+P5 DIS & P2 KS & AUC & 30 & -0.00298 & [-0.00583, -0.00017] & Ineligible \\
+P7 Weighted KS & P1 Fixed & AUC & 30 & 0.04648 & [0.04112, 0.05168] & Ineligible \\
+P5 DIS & P1 Fixed & AUC & 30 & 0.04360 & [0.03833, 0.04870] & Ineligible \\
+P7 Weighted KS & P2 KS & Acc@4 & 30 & -0.00021 & [-0.00099, 0.00042] & Ineligible \\
+Weighted KS ablation & P2 KS & Acc@4 & 30 & 0.00037 & [0.00002, 0.00075] & Within margin \\
+P5 DIS & P2 KS & Acc@4 & 30 & -0.00351 & [-0.00648, -0.00121] & Ineligible \\
+P7 Weighted KS & P1 Fixed & Acc@4 & 30 & 0.06094 & [0.04828, 0.07381] & Ineligible \\
+P5 DIS & P1 Fixed & Acc@4 & 30 & 0.05763 & [0.04451, 0.07090] & Ineligible \\
+\bottomrule
+\end{longtable}
+
+\subsection*{Decoupled coverage}
+\begin{longtable}{lrr}
+\caption{Decoupled coverage.}\\
+\toprule Policy & Near@4 & Budget coverage \\ \midrule\endhead
+P14 Oracle & 0.4333 & 0.3000 \\
+P13 Page-Hinkley & 0.9333 & 0.7067 \\
+P10 ADWIN & 0.9667 & 0.7933 \\
+P6 Performance & 0.9000 & 0.6833 \\
+P9 SHAP loss & 0.9667 & 0.7667 \\
+P5 DIS & 0.9667 & 0.8800 \\
+P7 Weighted KS & 0.9667 & 0.7467 \\
+Unweighted KS ablation & 0.7333 & 0.6833 \\
+P2 KS & 0.7333 & 0.6767 \\
+P11 DDM & 0.8667 & 0.6067 \\
+Weighted KS ablation & 0.7667 & 0.7933 \\
+P1 Fixed & 1.0000 & 0.9000 \\
+Magnitude ablation & 0.7333 & 0.4467 \\
+P3 Magnitude & 0.7333 & 0.4600 \\
+P8 Random & 0.9667 & 0.8533 \\
+P4 Rank & 0.3667 & 0.4267 \\
+P12 KSWIN & 0.5000 & 0.3500 \\
+\bottomrule\end{longtable}
+
+\subsection*{SEA coverage}
+\begin{longtable}{lrr}
+\caption{SEA coverage.}\\
+\toprule Policy & Near@4 & Budget coverage \\ \midrule\endhead
+P14 Oracle & 0.5667 & 0.3000 \\
+P13 Page-Hinkley & 0.9333 & 0.6133 \\
+P1 Fixed & 1.0000 & 0.9000 \\
+P8 Random & 0.9667 & 0.8700 \\
+Weighted KS ablation & 0.7333 & 0.5900 \\
+P2 KS & 0.6667 & 0.5867 \\
+P7 Weighted KS & 0.5667 & 0.5267 \\
+P5 DIS & 0.4000 & 0.3267 \\
+\bottomrule\end{longtable}
+
+\subsection*{Agrawal coverage}
+\begin{longtable}{lrr}
+\caption{Agrawal coverage.}\\
+\toprule Policy & Near@4 & Budget coverage \\ \midrule\endhead
+P14 Oracle & 0.5667 & 0.3000 \\
+P13 Page-Hinkley & 0.9000 & 0.7067 \\
+P1 Fixed & 1.0000 & 0.9000 \\
+P8 Random & 0.9667 & 0.8700 \\
+P7 Weighted KS & 0.3333 & 0.4567 \\
+Weighted KS ablation & 0.5000 & 0.4000 \\
+P2 KS & 0.2667 & 0.2433 \\
+P5 DIS & 0.1000 & 0.1733 \\
+\bottomrule\end{longtable}
+
+\subsection*{Hyperplane coverage}
+\begin{longtable}{lrr}
+\caption{Hyperplane coverage.}\\
+\toprule Policy & Near@4 & Budget coverage \\ \midrule\endhead
+P14 Oracle & 0.5667 & 0.3000 \\
+P13 Page-Hinkley & 0.9000 & 0.6733 \\
+P1 Fixed & 1.0000 & 0.9000 \\
+P8 Random & 0.9667 & 0.8700 \\
+Weighted KS ablation & 0.5667 & 0.5900 \\
+P2 KS & 0.6333 & 0.5400 \\
+P7 Weighted KS & 0.1667 & 0.3067 \\
+P5 DIS & 0.1667 & 0.2133 \\
+\bottomrule\end{longtable}
+
+\subsection*{RBF coverage}
+\begin{longtable}{lrr}
+\caption{RBF coverage.}\\
+\toprule Policy & Near@4 & Budget coverage \\ \midrule\endhead
+P14 Oracle & 0.5667 & 0.3000 \\
+Weighted KS ablation & 0.9667 & 0.8433 \\
+P2 KS & 0.9000 & 0.7933 \\
+P7 Weighted KS & 0.7667 & 0.6000 \\
+P5 DIS & 0.7000 & 0.5300 \\
+P13 Page-Hinkley & 0.9667 & 0.6533 \\
+P1 Fixed & 1.0000 & 0.9000 \\
+P8 Random & 0.9667 & 0.8700 \\
+\bottomrule\end{longtable}
